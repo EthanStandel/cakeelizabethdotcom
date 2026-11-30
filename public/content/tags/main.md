@@ -3,15 +3,13 @@ name: Tags
 tags:
   - Baby Shower
   - Birthday
-  - Bridal
+  - Bridal shower
   - Cake Pops
-  - Children
   - Cookies
   - Cupcakes
   - Holiday
   - Religious
   - Sculpted
-  - Shower
-  - Special Occasion
   - Wedding
+  - Smash Cake
 ---
