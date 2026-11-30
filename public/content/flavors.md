@@ -21,22 +21,22 @@ modules:
     fillingLabel: Filling
     frostingLabel: Frosting
     combinations:
-      - name: Summer Garden
-        cake: Lemon Poppy
-        filling: Lemon Curd
-        frosting: Lavender Honey
       - name: Classic Celebration
-        cake: Classic Vanilla
-        filling: Bavarian Cream
-        frosting: Swiss Meringue
-      - name: Dark & Indulgent
-        cake: Dark Chocolate
-        filling: Dark Ganache
-        frosting: Salted Caramel
+        cake: Champagne
+        filling: Raspberry
+        frosting: White Chocolate
+      - name: Triple Vanilla
+        cake: French Vanilla
+        filling: Pastry Cream
+        frosting: Vanilla Bean
+      - name: Death By Chocolate
+        cake: Chocolate
+        filling: Chocolate Ganache
+        frosting: Chocolate or White Chocolate
       - name: Berry Bliss
-        cake: Red Velvet
-        filling: Fresh Strawberry
-        frosting: Strawberry Rose
+        cake: Lemon
+        filling: Mixed Berry
+        frosting: Mixed Berry
     ctaList:
       - type: link
         variant: primary
