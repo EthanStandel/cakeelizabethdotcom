@@ -20,7 +20,8 @@ for (const collection of collectionRegistry) {
     const filePath = join(folder, file);
     const raw = readFileSync(filePath, "utf8");
     const { data } = matter(raw);
-    const result = collection.schema.safeParse(data);
+    const servedData = JSON.parse(JSON.stringify(data));
+    const result = collection.schema.safeParse(servedData);
 
     if (!result.success) {
       console.error(`\nValidation failed: ${filePath}`);
