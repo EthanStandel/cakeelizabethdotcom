@@ -20,6 +20,12 @@ export const COLUMN_INDICES = Array.from({ length: DESKTOP_COLS }, (_, i) => i);
 
 export type IndexedGalleryItem<T> = T & { originalIndex: number };
 
+export const getItemsWithTag = <T extends { tags?: string[] }>(
+  tag: string | null,
+  items: ReadonlyArray<T>,
+): ReadonlyArray<T> =>
+  tag ? items.filter((item) => (item.tags ?? []).includes(tag)) : items;
+
 // Distributes matching items round-robin across the columns visible at the
 // current breakpoint, so no item is assigned to a hidden column. `orderedItems`
 // is expected to already be in display order (e.g. sorted by date), with each
@@ -30,11 +36,7 @@ const buildColumnBuckets = <T extends { tags?: string[] }>(
   orderedItems: ReadonlyArray<IndexedGalleryItem<T>>,
   activeColumns: number,
 ): number[][] => {
-  const matching = (
-    tag
-      ? orderedItems.filter((item) => (item.tags ?? []).includes(tag))
-      : orderedItems
-  ).slice(0, MAX_ITEMS);
+  const matching = getItemsWithTag(tag, orderedItems).slice(0, MAX_ITEMS);
   const columns: number[][] = Array.from({ length: DESKTOP_COLS }, () => []);
   matching.forEach((item, i) =>
     columns[i % activeColumns].push(item.originalIndex),

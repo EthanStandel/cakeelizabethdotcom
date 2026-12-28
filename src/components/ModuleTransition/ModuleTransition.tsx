@@ -33,13 +33,14 @@ export const ModuleTransition: ParentComponent<{ index: number }> = (props) => {
 
   return (
     <div
+      data-module-slot
       ref={(element) => moduleTransition.track(element, () => props.index)}
       class={cx(
         transitionClass,
         moduleTransition.isOut()
           ? "pointer-events-none -translate-y-3 opacity-0 delay-[calc(var(--module-leave-order)*var(--module-transition-stagger))]"
           : cx(
-              "delay-[calc(var(--module-index)*var(--module-transition-stagger))]",
+              "delay-[calc((var(--module-index)_-_var(--module-skipped,0))*var(--module-transition-stagger))]",
               hiddenStartClass,
             ),
       )}

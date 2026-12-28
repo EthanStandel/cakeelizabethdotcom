@@ -1,4 +1,5 @@
-import { testScreenshot } from "~/test/utils";
+import { expect, test } from "vitest";
+import { render, testScreenshot } from "~/test/utils";
 import type { HorizontalListModuleType } from "~/models/modules/HorizontalListModule.shape";
 import { HorizontalListModule } from "./HorizontalListModule";
 
@@ -62,3 +63,12 @@ testScreenshot("plain", () => (
     }
   />
 ));
+
+test("a list with no items renders nothing", async () => {
+  const rendered = await render(() => (
+    <HorizontalListModule
+      shape={{ heading: "The wedding experience", enumerate: true, items: [] }}
+    />
+  ));
+  expect(rendered.element().childElementCount).toBe(0);
+});

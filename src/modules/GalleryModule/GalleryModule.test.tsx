@@ -1,5 +1,5 @@
-import { vi } from "vitest";
-import { testScreenshot } from "~/test/utils";
+import { expect, test, vi } from "vitest";
+import { render, testScreenshot } from "~/test/utils";
 import type { GalleryModuleType } from "~/models/modules/GalleryModule.shape";
 import { GalleryItemsShape } from "~/models/GalleryItems.shape";
 import { TagsShape } from "~/models/Tags.shape";
@@ -41,3 +41,12 @@ testScreenshot("presetTag", () => (
     shape={{ heading: "Wedding gallery", tag: "Wedding" } as GalleryModuleType}
   />
 ));
+
+test("a preset tag with no items renders nothing", async () => {
+  const rendered = await render(() => (
+    <GalleryModule
+      shape={{ heading: "Holiday gallery", tag: "Holiday" } as GalleryModuleType}
+    />
+  ));
+  expect(rendered.element().childElementCount).toBe(0);
+});

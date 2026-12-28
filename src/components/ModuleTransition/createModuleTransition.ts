@@ -7,7 +7,9 @@ import {
 
 const isInWindow = (element: HTMLElement) => {
   const bounds = element.getBoundingClientRect();
-  return bounds.bottom > 0 && bounds.top < window.innerHeight;
+  return (
+    bounds.height > 0 && bounds.bottom > 0 && bounds.top < window.innerHeight
+  );
 };
 
 // A Back or Forward navigation arrives as a history delta, after the browser has already moved the address.

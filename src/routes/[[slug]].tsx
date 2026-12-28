@@ -44,7 +44,7 @@ const PageContent: Component<{ slug: string }> = (props) => {
     <Suspense>
       <Show when={content()} fallback={<NotFound />}>
         {(p) => (
-          <main class="pb-module-dsk-gap @max-dsk:pb-module-mbl-gap has-[>:last-child>[data-rule-above]]:pb-0 *:last:*:data-rule-above:mb-0">
+          <main class="module-stack">
             <SeoMarkup
               title={p().title}
               seo={p().seo}

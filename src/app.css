@@ -72,6 +72,24 @@
   }
 }
 
+@utility module-stack {
+  @apply pb-module-dsk-gap @max-dsk:pb-module-mbl-gap has-[>:last-child>[data-rule-above]]:pb-0 *:last:*:data-rule-above:mb-0;
+
+  @supports selector(:nth-last-child(1 of :has(*))) {
+    padding-bottom: 0;
+
+    & > :nth-last-child(1 of [data-module-slot]:has(> * > * > *)) {
+      &:not(:has(> [data-rule-above])) {
+        @apply pb-module-dsk-gap @max-dsk:pb-module-mbl-gap;
+      }
+
+      & > [data-rule-above] {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
 @utility heading-3 {
   @apply text-xl @dsk:text-2xl not-italic text-secondary-foreground;
 }
@@ -100,6 +118,23 @@
 
 * {
   -webkit-tap-highlight-color: transparent;
+}
+
+[data-module-slot]:not(:has(> * > * > *)) {
+  & ~ [data-module-slot] {
+    --module-skipped: 1;
+  }
+
+  & ~ [data-module-slot]:not(:has(> * > * > *)) ~ [data-module-slot] {
+    --module-skipped: 2;
+  }
+
+  &
+    ~ [data-module-slot]:not(:has(> * > * > *))
+    ~ [data-module-slot]:not(:has(> * > * > *))
+    ~ [data-module-slot] {
+    --module-skipped: 3;
+  }
 }
 
 html {

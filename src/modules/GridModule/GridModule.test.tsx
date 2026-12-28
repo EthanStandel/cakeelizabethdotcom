@@ -1,5 +1,6 @@
 import "../ModuleRegistry";
-import { testScreenshot } from "~/test/utils";
+import { expect, test } from "vitest";
+import { render, testScreenshot } from "~/test/utils";
 import type { GridModuleType } from "~/models/modules/GridModule.shape";
 import { GridModule } from "./GridModule";
 
@@ -88,3 +89,44 @@ testScreenshot("generalPair", () => (
     }
   />
 ));
+
+const emptyGallery = {
+  type: "gallery",
+  antecedent: 1,
+  heading: "Empty gallery",
+  tag: "A tag no item carries",
+};
+
+const general = {
+  type: "general",
+  antecedent: 1,
+  submodules: [{ title: "About", body: "A cell with content." }],
+};
+
+test.each([
+  ["first", [emptyGallery, general]],
+  ["last", [general, emptyGallery]],
+])("the other cell fills the grid when the %s is empty", async (_, items) => {
+  const rendered = await render(() => (
+    <GridModule shape={{ items } as GridModuleType} />
+  ));
+  const container = rendered.element().querySelector("section > div")!;
+  const { paddingLeft, paddingRight } = getComputedStyle(container);
+  const cell = container.firstElementChild!;
+  expect(container.childElementCount).toBe(1);
+  expect(cell.getBoundingClientRect().width).toBeCloseTo(
+    container.getBoundingClientRect().width -
+      parseFloat(paddingLeft) -
+      parseFloat(paddingRight),
+  );
+  expect(getComputedStyle(cell).borderLeftWidth).toBe("0px");
+});
+
+test("a grid of empty cells takes no space", async () => {
+  const rendered = await render(() => (
+    <GridModule
+      shape={{ items: [emptyGallery, emptyGallery] } as GridModuleType}
+    />
+  ));
+  expect(rendered.element().getBoundingClientRect().height).toBe(0);
+});

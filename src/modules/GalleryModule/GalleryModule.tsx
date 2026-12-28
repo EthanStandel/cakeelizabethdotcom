@@ -19,6 +19,7 @@ import {
   COLUMN_INDICES,
   createGalleryFilterAnimation,
   DESKTOP_COLS,
+  getItemsWithTag,
 } from "./createGalleryFilterAnimation";
 import { isModalTransitioning } from "~/components/modals/utils/createGalleryModalTransition";
 import { createBreakpoint } from "~/lib/utils/createBreakpoint";
@@ -57,6 +58,9 @@ export const GalleryModule: Component<{ shape: GalleryModuleType }> = (
   };
 
   const allItems = createMemo(() => galleryData()?.items ?? []);
+  const hasItems = createMemo(
+    () => getItemsWithTag(presetTag(), allItems()).length > 0,
+  );
   const allTags = createMemo(() => galleryTagsData()?.tags ?? []);
   const dateSortedItems = createMemo(() =>
     allItems()
@@ -71,129 +75,131 @@ export const GalleryModule: Component<{ shape: GalleryModuleType }> = (
     createGalleryFilterAnimation(activeTag, dateSortedItems, activeColumns);
 
   return (
-    <section class="mt-module-dsk-gap @max-dsk:mt-module-mbl-gap page-container">
-      <div class="content-container">
-        <Content content={props.shape} property="heading" type="string">
-          {(heading, cmsProp) => <h2 {...cmsProp()}>{heading()}</h2>}
-        </Content>
+    <Show when={hasItems()}>
+      <section class="mt-module-dsk-gap @max-dsk:mt-module-mbl-gap page-container">
+        <div class="content-container">
+          <Content content={props.shape} property="heading" type="string">
+            {(heading, cmsProp) => <h2 {...cmsProp()}>{heading()}</h2>}
+          </Content>
 
-        <Suspense>
-          <Show when={allTags().length > 0 && !presetTag()}>
-            <div class="flex flex-wrap gap-2 my-6">
-              <A
-                href={getGalleryFilterTagHref(null)}
-                noScroll
-                aria-selected={galleryFilterTag() === null}
-                class="rounded-full px-4 py-1 text-sm @max-dsk:text-base border cursor-pointer border-border text-secondary-foreground hover:border-primary aria-selected:bg-primary aria-selected:text-primary-foreground aria-selected:border-primary button-hover"
-              >
-                All
-              </A>
-              <ContentFor
-                each={galleryTagsData()}
-                field="tags"
-                source={{ collection: TagsShape.name, slug: "main" }}
-              >
-                {(tag, _index, cmsProp) => (
-                  <A
-                    href={getGalleryFilterTagHref(tag)}
-                    noScroll
-                    aria-selected={galleryFilterTag() === tag}
-                    {...cmsProp()}
-                    class="rounded-full px-4 py-1 text-sm @max-dsk:text-base border cursor-pointer border-border text-secondary-foreground hover:border-primary aria-selected:bg-primary aria-selected:text-primary-foreground aria-selected:border-primary button-hover"
-                  >
-                    {tag}
-                  </A>
-                )}
-              </ContentFor>
-            </div>
-          </Show>
+          <Suspense>
+            <Show when={allTags().length > 0 && !presetTag()}>
+              <div class="flex flex-wrap gap-2 my-6">
+                <A
+                  href={getGalleryFilterTagHref(null)}
+                  noScroll
+                  aria-selected={galleryFilterTag() === null}
+                  class="rounded-full px-4 py-1 text-sm @max-dsk:text-base border cursor-pointer border-border text-secondary-foreground hover:border-primary aria-selected:bg-primary aria-selected:text-primary-foreground aria-selected:border-primary button-hover"
+                >
+                  All
+                </A>
+                <ContentFor
+                  each={galleryTagsData()}
+                  field="tags"
+                  source={{ collection: TagsShape.name, slug: "main" }}
+                >
+                  {(tag, _index, cmsProp) => (
+                    <A
+                      href={getGalleryFilterTagHref(tag)}
+                      noScroll
+                      aria-selected={galleryFilterTag() === tag}
+                      {...cmsProp()}
+                      class="rounded-full px-4 py-1 text-sm @max-dsk:text-base border cursor-pointer border-border text-secondary-foreground hover:border-primary aria-selected:bg-primary aria-selected:text-primary-foreground aria-selected:border-primary button-hover"
+                    >
+                      {tag}
+                    </A>
+                  )}
+                </ContentFor>
+              </div>
+            </Show>
 
-          <ul
-            ref={containerRef}
-            style={{
-              "--mobile-cols": MOBILE_COLS,
-              "--desktop-cols": DESKTOP_COLS,
-            }}
-            class="block-padding grid gap-4 items-start grid-cols-[repeat(var(--desktop-cols),minmax(0,1fr))] @max-dsk:grid-cols-[repeat(var(--mobile-cols),minmax(0,1fr))]"
-          >
-            <For each={COLUMN_INDICES}>
-              {(colIndex) => {
-                const colIndices = () => displayBuckets()[colIndex] ?? [];
-                return (
-                  <li
-                    class={
-                      colIndex >= MOBILE_COLS
-                        ? "flex flex-col @max-dsk:hidden"
-                        : "flex flex-col"
-                    }
-                  >
-                    <For each={colIndices()}>
-                      {(originalIndex) => {
-                        const item = () => allItems()[originalIndex];
-                        const isLeaving = () =>
-                          leavingIndices().has(originalIndex);
-                        const isEntering = () =>
-                          enteringIndices().has(originalIndex);
-                        return (
-                          <div
-                            class={cx(
-                              "grid overflow-hidden rounded-2xl last:mb-0",
-                              !isEntering() &&
-                                "transition-[grid-template-rows,margin-bottom]",
-                              isLeaving() || isEntering()
-                                ? "grid-rows-[0fr] mb-0"
-                                : "grid-rows-[1fr] mb-4",
-                            )}
-                          >
-                            <CmsSourceContextProvider
-                              collection={GalleryItemsShape.name}
-                              slug="main"
-                            >
-                              <CmsPathContextProvider
-                                value={`items.${originalIndex}`}
-                              >
-                                <A
-                                  href={getItemHref(item().image ?? "")}
-                                  noScroll
-                                  class="block button-hover rounded-2xl overflow-hidden min-h-0"
-                                  style={{
-                                    "aspect-ratio": seededAspectRatio(
-                                      item().image ?? "",
-                                    ),
-                                    "view-transition-name":
-                                      isEntering() || isModalTransitioning()
-                                        ? "none"
-                                        : `gallery-item-${originalIndex}`,
-                                  }}
-                                >
-                                  <Content
-                                    content={item()}
-                                    property="image"
-                                    type="string"
-                                  >
-                                    {(_, cmsProp) => (
-                                      <img
-                                        src={item().image ?? ""}
-                                        alt={item().title ?? ""}
-                                        class="w-full h-full object-cover"
-                                        {...cmsProp()}
-                                      />
-                                    )}
-                                  </Content>
-                                </A>
-                              </CmsPathContextProvider>
-                            </CmsSourceContextProvider>
-                          </div>
-                        );
-                      }}
-                    </For>
-                  </li>
-                );
+            <ul
+              ref={containerRef}
+              style={{
+                "--mobile-cols": MOBILE_COLS,
+                "--desktop-cols": DESKTOP_COLS,
               }}
-            </For>
-          </ul>
-        </Suspense>
-      </div>
-    </section>
+              class="block-padding grid gap-4 items-start grid-cols-[repeat(var(--desktop-cols),minmax(0,1fr))] @max-dsk:grid-cols-[repeat(var(--mobile-cols),minmax(0,1fr))]"
+            >
+              <For each={COLUMN_INDICES}>
+                {(colIndex) => {
+                  const colIndices = () => displayBuckets()[colIndex] ?? [];
+                  return (
+                    <li
+                      class={
+                        colIndex >= MOBILE_COLS
+                          ? "flex flex-col @max-dsk:hidden"
+                          : "flex flex-col"
+                      }
+                    >
+                      <For each={colIndices()}>
+                        {(originalIndex) => {
+                          const item = () => allItems()[originalIndex];
+                          const isLeaving = () =>
+                            leavingIndices().has(originalIndex);
+                          const isEntering = () =>
+                            enteringIndices().has(originalIndex);
+                          return (
+                            <div
+                              class={cx(
+                                "grid overflow-hidden rounded-2xl last:mb-0",
+                                !isEntering() &&
+                                  "transition-[grid-template-rows,margin-bottom]",
+                                isLeaving() || isEntering()
+                                  ? "grid-rows-[0fr] mb-0"
+                                  : "grid-rows-[1fr] mb-4",
+                              )}
+                            >
+                              <CmsSourceContextProvider
+                                collection={GalleryItemsShape.name}
+                                slug="main"
+                              >
+                                <CmsPathContextProvider
+                                  value={`items.${originalIndex}`}
+                                >
+                                  <A
+                                    href={getItemHref(item().image ?? "")}
+                                    noScroll
+                                    class="block button-hover rounded-2xl overflow-hidden min-h-0"
+                                    style={{
+                                      "aspect-ratio": seededAspectRatio(
+                                        item().image ?? "",
+                                      ),
+                                      "view-transition-name":
+                                        isEntering() || isModalTransitioning()
+                                          ? "none"
+                                          : `gallery-item-${originalIndex}`,
+                                    }}
+                                  >
+                                    <Content
+                                      content={item()}
+                                      property="image"
+                                      type="string"
+                                    >
+                                      {(_, cmsProp) => (
+                                        <img
+                                          src={item().image ?? ""}
+                                          alt={item().title ?? ""}
+                                          class="w-full h-full object-cover"
+                                          {...cmsProp()}
+                                        />
+                                      )}
+                                    </Content>
+                                  </A>
+                                </CmsPathContextProvider>
+                              </CmsSourceContextProvider>
+                            </div>
+                          );
+                        }}
+                      </For>
+                    </li>
+                  );
+                }}
+              </For>
+            </ul>
+          </Suspense>
+        </div>
+      </section>
+    </Show>
   );
 };
