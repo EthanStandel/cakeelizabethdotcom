@@ -10,12 +10,14 @@ modules:
       Send us a request with as much information as you can!  We'll work together to create the perfect dessert for your event!
 
 
-      Helpful information to provide would be the date you are looking to order for, estimated servings amount, and a general idea for design.  Once we confirm if we are available for the date you are requesting, you will be able to send photos for inspiration. From there can get a quote to you as quickly as possible!
+      Helpful information to provide would be the date you are looking to order for, estimated servings amount, and a general idea for design.  Once we confirm if we are available for the date you are requesting, you will be able to send photos for inspiration. From there we can get a quote to you as quickly as possible!
   - type: grid
     items:
       - footnote: Prefer to talk? Call [207-370-4008](tel:2073704008) or email us
           directly [info@cakeelizabeth.com](mailto:info@cakeelizabeth.com) with
-          images of your ideas!
+          images of your ideas! You can also find us on
+          [Facebook](https://www.facebook.com/cakeelizabeth/) and
+          [Instagram](https://www.instagram.com/cakeelizabethmaine/).
         heading: Request a quote
         antecedent: 1
         name:
@@ -61,12 +63,12 @@ modules:
           - title: Receive a quote
             description: Once we get you a quote, payment secures your date!  Without
               payment, your order is not secured in our calendar.  Our calendar
-              spots are first come first serve and spots fill up fast.
+              spots are first come, first served, and spots fill up fast.
           - title: Enjoy your cake
             description: Pick-up is standard and we can assist transporting your cake or
               desserts into your car along with instructions for
               transport.  Delivery is available most days to custom orders on a
-              first come first serve basis.
+              first-come, first-served basis.
 seo:
   title: Contact us
   description: Reach out to us here or with an email to info@cakeelizabeth.com

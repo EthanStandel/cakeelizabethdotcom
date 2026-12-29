@@ -21,6 +21,14 @@ links:
     variant: primary
     label: Contact
     url: /contact
+  - type: link
+    variant: primary
+    label: Facebook
+    url: https://www.facebook.com/cakeelizabeth/
+  - type: link
+    variant: primary
+    label: Instagram
+    url: https://www.instagram.com/cakeelizabethmaine/
 menuOpen: Open navigation
 menuClose: Close navigation
 ---

@@ -5,6 +5,7 @@ import { render as renderToDom } from "solid-js/web";
 import { expect, onTestFinished, test } from "vitest";
 import { page, type Locator } from "vitest/browser";
 import { SiteWideProvider } from "~/primitives/SiteWideContext";
+import { respondWithSampleContent } from "./sampleContent";
 
 const SETTLED_FRAMES = 2;
 const RENDERED_TEST_ID = "rendered";
@@ -18,7 +19,9 @@ const browserFetch = window.fetch;
 window.fetch = async (...args) => {
   pendingFetches++;
   try {
-    return await browserFetch(...args);
+    return (
+      respondWithSampleContent(args[0]) ?? (await browserFetch(...args))
+    );
   } finally {
     pendingFetches--;
   }

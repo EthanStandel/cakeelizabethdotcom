@@ -1,6 +1,8 @@
 import { A, AnchorProps } from "@solidjs/router";
 import { cx } from "cva";
 import { Component, Show, splitProps } from "solid-js";
+import { Link } from "~/components/Link";
+import { hasProtocol } from "~/lib/utils/hasProtocol";
 
 const textButtonBase =
   "uppercase inline-flex tracking-wide text-sm @max-dsk:text-base px-6 py-4 border hover:brightness-90 rounded-full @max-dsk:flex-[1_1_auto] text-center button-hover justify-center gap-2";
@@ -24,10 +26,8 @@ const variants = {
   icon: iconLinkButtonClass,
 };
 
-const HREF_SCHEME_PATTERN = /^[a-z][a-z\d+.-]*:/i;
-
 // The router's `A` resolves every href as a path of the site, so an href that
-// carries its own scheme (tel:, mailto:, https:) renders as a plain anchor.
+// carries its own protocol (tel:, mailto:, https:) renders as a `Link`.
 export const LinkButton: Component<
   { variant?: keyof typeof variants } & AnchorProps
 > = (props) => {
@@ -44,15 +44,10 @@ export const LinkButton: Component<
 
   return (
     <Show
-      when={HREF_SCHEME_PATTERN.test(props.href)}
+      when={hasProtocol(props.href)}
       fallback={<A {...routerAnchorProps} class={className()} />}
     >
-      <a
-        rel="noopener noreferrer"
-        target="_blank"
-        {...plainAnchorProps}
-        class={className()}
-      />
+      <Link {...plainAnchorProps} class={className()} />
     </Show>
   );
 };

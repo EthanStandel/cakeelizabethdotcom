@@ -15,4 +15,8 @@ export const createQueryParamRouting = defineQueryParams({
     key: "galleryFilterTag",
     schema: z.string(),
   },
+  galleryShownCount: {
+    key: "galleryShownCount",
+    schema: z.number().int().positive(),
+  },
 });

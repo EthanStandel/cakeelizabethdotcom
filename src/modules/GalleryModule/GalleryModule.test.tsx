@@ -1,36 +1,12 @@
-import { expect, test, vi } from "vitest";
+import { expect, test } from "vitest";
+import {
+  overrideSampleContent,
+  sampleGalleryItems,
+} from "~/test/sampleContent";
 import { render, testScreenshot } from "~/test/utils";
 import type { GalleryModuleType } from "~/models/modules/GalleryModule.shape";
 import { GalleryItemsShape } from "~/models/GalleryItems.shape";
-import { TagsShape } from "~/models/Tags.shape";
 import { GalleryModule } from "./GalleryModule";
-
-const TAGS = ["Birthday", "Wedding", "Cupcakes"];
-
-const galleryContent: Record<string, unknown> = {
-  [GalleryItemsShape.name]: {
-    _slug: "main",
-    name: "Gallery Items",
-    items: Array.from({ length: 8 }, (_, index) => ({
-      image: `/test/test.png?item=${index}`,
-      title: `Cake ${index + 1}`,
-      description: "A test cake.",
-      date: `2024-01-${String(index + 1).padStart(2, "0")}`,
-      tags: [TAGS[index % TAGS.length]],
-    })),
-  },
-  [TagsShape.name]: { _slug: "main", name: "Tags", tags: TAGS },
-};
-
-vi.mock(import("~/lib/content"), async (importOriginal) => {
-  const content = await importOriginal();
-  return {
-    ...content,
-    getCollectionItem: async (collection, slug) =>
-      (galleryContent[collection.name] as never) ??
-      content.getCollectionItem(collection, slug),
-  };
-});
 
 testScreenshot("allTags", () => (
   <GalleryModule shape={{ heading: "Gallery" } as GalleryModuleType} />
@@ -45,8 +21,31 @@ testScreenshot("presetTag", () => (
 test("a preset tag with no items renders nothing", async () => {
   const rendered = await render(() => (
     <GalleryModule
-      shape={{ heading: "Holiday gallery", tag: "Holiday" } as GalleryModuleType}
+      shape={
+        { heading: "Holiday gallery", tag: "Holiday" } as GalleryModuleType
+      }
     />
   ));
   expect(rendered.element().childElementCount).toBe(0);
+});
+
+test("show more adds a batch until every photo is shown", async () => {
+  overrideSampleContent(GalleryItemsShape, { items: sampleGalleryItems(30) });
+  const rendered = await render(() => (
+    <GalleryModule shape={{ heading: "Gallery" } as GalleryModuleType} />
+  ));
+  const photoCount = () => rendered.element().querySelectorAll("img").length;
+  const showMore = rendered.getByRole("link", { name: "Show more" });
+
+  expect(photoCount()).toBe(12);
+  await showMore.click();
+  await expect.poll(photoCount).toBe(24);
+  await showMore.click();
+  await expect.poll(photoCount).toBe(30);
+  await expect.element(showMore).not.toBeInTheDocument();
+
+  await rendered.getByRole("link", { name: "Birthday" }).click();
+  await expect.poll(photoCount).toBe(10);
+  await rendered.getByRole("link", { name: "All" }).click();
+  await expect.poll(photoCount).toBe(12);
 });

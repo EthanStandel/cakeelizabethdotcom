@@ -28,7 +28,7 @@ modules:
         submodules:
           - title: Contact
             body: >-
-              [207 370-4008](tel:2073704008)  
+              [207-370-4008](tel:2073704008)  
 
               [info@cakeelizabeth.com](mailto:info@cakeelizabeth.com)
 
@@ -40,8 +40,8 @@ modules:
                 label: Send an email
                 url: /contact
           - title: About
-            heroImage: /images/aboutus.png
-            body: Maine's local custom cake studio. We craft beautiful, handmade cakes for
+            heroImage: /images/aboutus.jpg
+            body: Maine's local custom cake artist, crafting beautiful, handmade cakes for
               weddings, birthdays, and every occasion that deserves something
               truly special.
   - type: gallery

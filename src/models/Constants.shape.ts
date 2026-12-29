@@ -27,6 +27,10 @@ export const ConstantsShape = defineCollection({
       label: "Gallery: Next Image Label",
       default: "Next image",
     }),
+    galleryShowMore: fields.string({
+      label: "Gallery: Show More Label",
+      default: "Show more",
+    }),
     inquireLabel: fields.string({
       label: "Inquire Button: Label",
       default: "Inquire",

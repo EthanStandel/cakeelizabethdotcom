@@ -4,7 +4,7 @@
 | --- | --- |
 | Status | Implemented |
 | Depends on | [000](../000-initial/SPEC.md), [001](../001-design-v2-modules/SPEC.md), [002](../002-design-v2-header-footer/SPEC.md), [004](../004-module-transitions/SPEC.md), [005](../005-contact-form-email/SPEC.md) |
-| Snapshot | 2026-10-21, commit `e39b963` |
+| Snapshot | 2026-12-28, commit `46c630b` |
 
 ## Description
 
@@ -22,7 +22,7 @@ testScreenshot("left", () => <HeroModule shape={{ eyebrow: "Custom Cakes", conte
 
 There is no registry of fixtures and no page that renders them: the test file is the fixture.
 
-`vitest.config.ts` is separate from `vite.config.ts`, because the app's config builds a SolidStart server with Nitro and the tests need only the browser side. It has Tailwind, `vite-plugin-solid` (a direct dev dependency, not only the copy SolidStart brings) and the `~` alias. It sets `environment: "node"` although no test runs in Node: left unset, `vite-plugin-solid` fills in `jsdom`, and Vitest then asks to install jsdom on every interactive run even though browser mode never uses it. Vite serves `public/` as usual, so `/test/test.png` and the generated content are both available.
+`vitest.config.ts` is separate from `vite.config.ts`, because the app's config builds a SolidStart server with Nitro and the tests need only the browser side. It has Tailwind, `vite-plugin-solid` (a direct dev dependency, not only the copy SolidStart brings) and the `~` alias. It sets `environment: "node"` although no test runs in Node: left unset, `vite-plugin-solid` fills in `jsdom`, and Vitest then asks to install jsdom on every interactive run even though browser mode never uses it. Vite serves `public/` as usual, so `/test/test.png` is available. The generated content is served from there too, but no test reads it ([§2.1](#21-sample-content)).
 
 Each test sits beside what it captures, as a `*.test.tsx` file in the component's directory (`src/modules/HeroModule/HeroModule.test.tsx`, `src/components/Header/Header.test.tsx`), and its baselines in a `__screenshots__` folder in the same directory, named `<case>-<instance>-<platform>.png`. A change to a module and the change to its baselines show up side by side. The actual and diff images of a failed comparison go to `.vitest/`, which is ignored.
 
@@ -30,7 +30,7 @@ A tested component has a directory of its own, so that its test and baselines ar
 
 | Script | Runs |
 | --- | --- |
-| `npm test` | Every test, against the baselines, after `generate:cms:dev` writes the content manifest |
+| `npm test` | Every test, against the baselines |
 | `npm run test:update` | Every test, rewriting the baselines that differ |
 
 Baselines are generated and checked on macOS only. Font rendering differs between operating systems, so a baseline made on one fails on another; each baseline is named with the platform (`-darwin`), so a run elsewhere reports missing baselines rather than false differences.
@@ -52,9 +52,17 @@ Props are typed by the module's shape. A shape infers each optional field as a r
 
 Every image a test supplies is `/test/test.png`.
 
-The gallery fetches its items and tags rather than taking them as props, so `GalleryModule.test.tsx` mocks `getCollectionItem` in `src/lib/content.ts` to answer those two collections with fixed content: eight items over three tags, every image `/test/test.png`. Each item's address carries a different query (`?item=0`, `?item=1`, …), because the gallery derives a tile's height from its image address and keys its items by it. Other collections are fetched as usual.
-
 `GridModule` renders its items through `ModuleRegistry`, which imports `GridModule` back. The app always loads the registry first; `GridModule.test.tsx` imports `../ModuleRegistry` before `./GridModule` for the same order, since the other order reads `GridModule` before it is defined.
+
+### 2.1 Sample content
+
+Some components fetch content rather than take it as props: the header, the footer, the flavor menu and the gallery. In a test they receive fixed sample content, so that an edit in the CMS never changes a baseline.
+
+`src/test/sampleContent.ts` holds one sample entry for each collection a tested component reads: the constants, navigation, SEO, flavor categories, gallery items and tags. `src/test/utils.tsx` already wraps `window.fetch` to know when a component has settled, and that wrapper answers the content manifest and every address under `/content/` from the samples. The content functions of [000§7](../000-initial/SPEC.md#7-runtime-content-access) run unchanged on top of it, so a sample is checked against its collection's schema like real content. Content without a sample answers 404 and never falls through to the site's own.
+
+The logo is `/test/test.png` like every other image. The gallery's sample is eight items over three tags. Each item's address carries a different query (`?item=0`, `?item=1`, …), because the gallery derives a tile's height from its image address and keys its items by it.
+
+A test that needs other content calls `overrideSampleContent(shape, content)`, which replaces the given fields until that test ends.
 
 ## 3. What is captured
 
@@ -99,7 +107,6 @@ Every test runs in both. Each module's layout differs across the one breakpoint 
 
 ## Known gaps
 
-- **Some baselines follow the site's content.** `FlavorMenuModule`, `Header` and `Footer`, and the flavor menu inside a `GridModule` case, fetch collections rather than take everything as props, so they render the site's flavors, navigation and constants. An edit to that content in the CMS changes their baselines.
 - **Only Chromium is captured.** Safari and Firefox render differently and are not tested.
 - **Not run in CI.** The baselines are macOS ones ([§1](#1-tooling)), so a CI run on Linux would need its own set.
 - **The gallery modal and hover states are not captured.** The modal is not a module ([000§15](../000-initial/SPEC.md#15-gallery-modal)), and hover and focus styles would need a case each.

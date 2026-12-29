@@ -17,7 +17,6 @@
     "build:admin": "vite build --config vite.config.admin.ts",
     "start": "node .output/server/index.mjs",
     "preview": "vite preview",
-    "pretest": "npm run generate:cms:dev",
     "test": "vitest run",
     "test:update": "vitest run --update"
   },

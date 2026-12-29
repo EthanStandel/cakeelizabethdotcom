@@ -3,7 +3,7 @@ name: Gallery Items
 items:
   - image: /images/birthday-cakes-1.jpg
     title: Celtics Cake
-    description: Fondant coated Celtics cake design that cake be any sport or team
+    description: Fondant coated Celtics cake design that can be customized for any sport or team
       of your choosing!
     tags:
       - Birthday

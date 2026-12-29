@@ -12,9 +12,9 @@ import {
   galleryTransition,
 } from "~/lib/utils/galleryAnimations";
 
-const MAX_PER_COLUMN = 3;
+const BATCH_ROWS = 3;
 export const DESKTOP_COLS = 4;
-const MAX_ITEMS = DESKTOP_COLS * MAX_PER_COLUMN;
+export const BATCH_SIZE = DESKTOP_COLS * BATCH_ROWS;
 
 export const COLUMN_INDICES = Array.from({ length: DESKTOP_COLS }, (_, i) => i);
 
@@ -35,8 +35,9 @@ const buildColumnBuckets = <T extends { tags?: string[] }>(
   tag: string | null,
   orderedItems: ReadonlyArray<IndexedGalleryItem<T>>,
   activeColumns: number,
+  shownCount: number,
 ): number[][] => {
-  const matching = getItemsWithTag(tag, orderedItems).slice(0, MAX_ITEMS);
+  const matching = getItemsWithTag(tag, orderedItems).slice(0, shownCount);
   const columns: number[][] = Array.from({ length: DESKTOP_COLS }, () => []);
   matching.forEach((item, i) =>
     columns[i % activeColumns].push(item.originalIndex),
@@ -63,6 +64,7 @@ export const createGalleryFilterAnimation = <T extends { tags?: string[] }>(
   galleryFilterTag: Accessor<string | null>,
   orderedItems: Accessor<ReadonlyArray<IndexedGalleryItem<T>>>,
   activeColumns: Accessor<number>,
+  shownCount: Accessor<number>,
 ): {
   displayBuckets: Accessor<number[][]>;
   leavingIndices: Accessor<ReadonlySet<number>>;
@@ -124,6 +126,7 @@ export const createGalleryFilterAnimation = <T extends { tags?: string[] }>(
         untrack(galleryFilterTag),
         items,
         untrack(activeColumns),
+        untrack(shownCount),
       ),
     );
   });
@@ -138,7 +141,12 @@ export const createGalleryFilterAnimation = <T extends { tags?: string[] }>(
         setEnteringIndices(new Set<number>());
         setLeavingIndices(new Set<number>());
         setDisplayBuckets(
-          buildColumnBuckets(untrack(galleryFilterTag), items, columns),
+          buildColumnBuckets(
+            untrack(galleryFilterTag),
+            items,
+            columns,
+            untrack(shownCount),
+          ),
         );
       },
       { defer: true },
@@ -147,8 +155,8 @@ export const createGalleryFilterAnimation = <T extends { tags?: string[] }>(
 
   createEffect(
     on(
-      galleryFilterTag,
-      (newTag) => {
+      [galleryFilterTag, shownCount],
+      ([newTag, newShownCount]) => {
         const items = orderedItems();
         if (!items.length) return;
 
@@ -156,6 +164,7 @@ export const createGalleryFilterAnimation = <T extends { tags?: string[] }>(
           newTag,
           items,
           untrack(activeColumns),
+          newShownCount,
         );
         const newActiveSet = new Set(newBuckets.flat());
 

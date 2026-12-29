@@ -53,23 +53,12 @@ export const redirects: Redirect[] = redirectAll({
     "/products/brilliant-birthday-cakes",
     "/Birthdays.html",
   ],
-  [galleryFilteredBy("Children")]: [
-    "/product/childrens-cake",
-    "/childrens-cake",
-    "/childrens-cake/page/**",
-  ],
-  [galleryFilteredBy("Shower")]: [
+  [galleryFilteredBy("Baby Shower")]: [
     "/product/shower-cakes",
     "/shower-cakes",
     "/shower-cakes/page/**",
     "/products/bridal-and-baby-shower-creations",
     "/Showers.html",
-  ],
-  [galleryFilteredBy("Special Occasion")]: [
-    "/product/special-occasion-cakes",
-    "/special-occasion-cakes",
-    "/special-occasion-cakes/page/**",
-    "/products/sweet-16-cakes",
   ],
   [galleryFilteredBy("Religious")]: [
     "/product/religious-cakes",
@@ -101,6 +90,13 @@ export const redirects: Redirect[] = redirectAll({
     "/sculpted-cakes/page/**",
   ],
   "/gallery": [
+    "/product/special-occasion-cakes",
+    "/special-occasion-cakes",
+    "/special-occasion-cakes/page/**",
+    "/products/sweet-16-cakes",
+    "/product/childrens-cake",
+    "/childrens-cake",
+    "/childrens-cake/page/**",
     "/product/naughty-cakes",
     "/naughty-cakes",
     "/naughty-cakes/page/**",

@@ -2,9 +2,9 @@
 
 |            |                                                                                                                                                                                                       |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Status | Implemented |
+| Status     | Implemented                                                                                                                                                                                           |
 | Depends on | [000](../000-initial/SPEC.md), [001](../001-design-v2-modules/SPEC.md), [002](../002-design-v2-header-footer/SPEC.md), [005](../005-contact-form-email/SPEC.md), [006](../006-not-found-page/SPEC.md) |
-| Snapshot | 2026-10-21, commit `41fba93581255d2d1cf280b3cbcd882a5215bc44` |
+| Snapshot   | 2026-10-21, commit `41fba93581255d2d1cf280b3cbcd882a5215bc44`                                                                                                                                         |
 
 ## Description
 
@@ -63,13 +63,13 @@ A description, a search title, and a share image are read by people in search re
 
 The page collection ([000§6.6](../000-initial/SPEC.md#66-collections)) gains an `seo` object, every field optional ([000§6.3](../000-initial/SPEC.md#63-everything-is-optional-at-the-collection-root)):
 
-| Field         | Holds                                                  | When empty                      |
-| ------------- | ------------------------------------------------------ | ------------------------------- |
-| `title`       | The title for search results and the tab               | The page's `title`              |
+| Field         | Holds                                                  | When empty                           |
+| ------------- | ------------------------------------------------------ | ------------------------------------ |
+| `title`       | The title for search results and the tab               | The page's `title`                   |
 | `description` | The meta description and the social card's description | The SEO entry's `defaultDescription` |
-| `image` | The social card's image | The SEO entry's `defaultImage` |
-| `imageAlt` | The alt text of `image` | none |
-| `noindex`     | Keeps the page out of the index and the sitemap        | The page is indexed             |
+| `image`       | The social card's image                                | The SEO entry's `defaultImage`       |
+| `imageAlt`    | The alt text of `image`                                | none                                 |
+| `noindex`     | Keeps the page out of the index and the sitemap        | The page is indexed                  |
 
 An image and its alt text are taken as a pair: a page with an `image` of its own uses its own `imageAlt`, and a page without one uses both of the SEO entry's. The alt text is a field because it is perceived, by assistive technology reading a link preview ([GAC§1](../GLOBAL_ACCEPTANCE_CRITERIA.md)). The `seo` object is built with `fields.object`, every field in it with `required: false`, and `noindex` defaults to false.
 
@@ -77,26 +77,26 @@ The search title is a field apart from the page's `title` because the page's nam
 
 Search results show about 60 characters of a title and 160 of a description and cut the rest, so the fields are limited to fit:
 
-| Field | Limit | Why |
-| --- | --- | --- |
-| A page's `seo.title` | 43 characters | 60 less the 17 of " \| Cake Elizabeth", which the title template adds |
-| A page's `seo.description` | 160 characters | What a result shows |
-| The SEO entry's `defaultDescription` | 160 characters | The same, for a page that has no description |
+| Field                                | Limit          | Why                                                                   |
+| ------------------------------------ | -------------- | --------------------------------------------------------------------- |
+| A page's `seo.title`                 | 43 characters  | 60 less the 17 of " \| Cake Elizabeth", which the title template adds |
+| A page's `seo.description`           | 160 characters | What a result shows                                                   |
+| The SEO entry's `defaultDescription` | 160 characters | The same, for a page that has no description                          |
 
 The limit is a `maxLength` option of `fields.string` and `fields.text` ([000§6.1](../000-initial/SPEC.md#61-field-builders)), which `src/lib/cms/define.ts` gains so that the admin and the build enforce one number. It adds `.max(maxLength)` to the field's Zod schema, so `validate:content` fails a build whose content breaks it, and a Decap `pattern` of `^[\s\S]{0,maxLength}$` with the message "maxLength characters or fewer", so the admin refuses to save an entry that breaks it and says why beside the field. The title's limit is tied to the template as it is written; a template made longer or shorter leaves the limit where it was. A page's `title`, the page's name in the admin and the fallback for an empty search title, is not limited.
 
 What applies to the whole site is held by a content type of its own, `seo` in `src/models/Seo.shape.ts`, exported as `SeoShape` and added to `collectionRegistry` ([000§6.6](../000-initial/SPEC.md#66-collections)). It is a singleton as the constants and the navigation are: `create: false`, the identifier `name`, no `previewPath`, and one entry at `public/content/seo/main.md`. Its values are kept apart from the constants, which hold the strings of controls drawn across the site ([000§7.3](../000-initial/SPEC.md#73-constants)), so that an editor finds everything search engines and link previews read in one place, and changes the default share image there without a change to the code.
 
-| Field | Holds | Initial content |
-| --- | --- | --- |
-| `name` | The entry's name in the admin | "SEO" |
-| `titleTemplate` | The document title, with the token `{title}` standing for the page's title | "{title} \| Cake Elizabeth" (the field's default) |
-| `defaultDescription` | The description of a page that has none | none |
-| `defaultImage` | The social card image of a page that has none | `/images/homehero.jpg` |
-| `defaultImageAlt` | The alt text of `defaultImage` | A description of the photo |
-| `areaServed` | The area named in the structured data ([§3.5](#35-structured-data)) | "Southern Maine" |
-| `profiles` | A list of addresses of the business's profiles elsewhere | The Instagram and Facebook addresses the previous site linked |
-| `address` | The street address in the structured data, an object of `streetAddress`, `addressLocality`, `addressRegion`, `postalCode`, and `addressCountry` | 851 Sawyer St, South Portland, ME 04106, US, as the previous site's contact page gave it |
+| Field                | Holds                                                                                                                                           | Initial content                                                                          |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `name`               | The entry's name in the admin                                                                                                                   | "SEO"                                                                                    |
+| `titleTemplate`      | The document title, with the token `{title}` standing for the page's title                                                                      | "{title} \| Cake Elizabeth" (the field's default)                                        |
+| `defaultDescription` | The description of a page that has none                                                                                                         | none                                                                                     |
+| `defaultImage`       | The social card image of a page that has none                                                                                                   | `/images/homehero.jpg`                                                                   |
+| `defaultImageAlt`    | The alt text of `defaultImage`                                                                                                                  | A description of the photo                                                               |
+| `areaServed`         | The area named in the structured data ([§3.5](#35-structured-data))                                                                             | "Southern Maine"                                                                         |
+| `profiles`           | A list of addresses of the business's profiles elsewhere                                                                                        | The Instagram and Facebook addresses the previous site linked                            |
+| `address`            | The street address in the structured data, an object of `streetAddress`, `addressLocality`, `addressRegion`, `postalCode`, and `addressCountry` | 851 Sawyer St, South Portland, ME 04106, US, as the previous site's contact page gave it |
 
 `SiteWideProvider` ([§2](#2-site-origin)) reads the entry with `createCmsContent` beside the constants and the navigation, so the head follows live preview of it too, and `useSiteWide` hands it out as `seo`.
 
@@ -163,13 +163,13 @@ It gives no `lastmod`. Content files carry no modification date, and a date take
 
 ### 4.3 Kept out of the index
 
-| What                      | How                                                                                                                                                                |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `/admin/` | Disallowed in `robots.txt`, and an `X-Robots-Tag: noindex` header added by a Nitro route rule on `/admin/**`, because a disallowed address can still be indexed from a link to it. The rule is build-only, with the admin's other rules, since in development the admin is served by its own Vite server through a proxy |
-| `/api/`                   | Disallowed in `robots.txt`                                                                                                                                         |
-| A not-found address       | The 404 status ([006§3](../006-not-found-page/SPEC.md#3-the-view))                                                                                                 |
-| A page with `noindex`     | The robots meta tag and its absence from the sitemap                                                                                                               |
-| Any host but `SITE_URL`'s | `robots.txt` ([§4.1](#41-robotstxt)), and the canonical address naming the production host ([§2](#2-site-origin))                                                  |
+| What                      | How                                                                                                                                                                                                                                                                                                                      |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `/admin/`                 | Disallowed in `robots.txt`, and an `X-Robots-Tag: noindex` header added by a Nitro route rule on `/admin/**`, because a disallowed address can still be indexed from a link to it. The rule is build-only, with the admin's other rules, since in development the admin is served by its own Vite server through a proxy |
+| `/api/`                   | Disallowed in `robots.txt`                                                                                                                                                                                                                                                                                               |
+| A not-found address       | The 404 status ([006§3](../006-not-found-page/SPEC.md#3-the-view))                                                                                                                                                                                                                                                       |
+| A page with `noindex`     | The robots meta tag and its absence from the sitemap                                                                                                                                                                                                                                                                     |
+| Any host but `SITE_URL`'s | `robots.txt` ([§4.1](#41-robotstxt)), and the canonical address naming the production host ([§2](#2-site-origin))                                                                                                                                                                                                        |
 
 The header on `/admin/` is added by the built server, and a host that serves the files of `public/` itself, ahead of the server, may send them without it. _Awaits deployment:_ check that `https://cakeelizabeth.com/admin/index.html` answers with `X-Robots-Tag: noindex`.
 
@@ -196,11 +196,11 @@ A script, `scripts/validate-redirects.ts`, run as `validate:redirects`, checks t
 
 ### 5.3 Normalization
 
-| Request                                                                   | Answer                                 |
-| ------------------------------------------------------------------------- | -------------------------------------- |
-| A path with a trailing slash, other than `/` and anything under `/admin/` | 301 to the path without it, query kept |
-| A path with an empty segment (`//`), other than anything under `/admin/` | 301 to the path with each run of slashes made one, query kept |
-| `/home`                                                                   | 301 to `/`, query kept                 |
+| Request                                                                   | Answer                                                        |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| A path with a trailing slash, other than `/` and anything under `/admin/` | 301 to the path without it, query kept                        |
+| A path with an empty segment (`//`), other than anything under `/admin/`  | 301 to the path with each run of slashes made one, query kept |
+| `/home`                                                                   | 301 to `/`, query kept                                        |
 
 The trailing slash is removed by a request middleware in `src/middleware.ts`, registered with `solidStart({ middleware })`, because a route rule matches fixed paths and this applies to all of them. Repeated slashes at the end are removed together, so `/about//` answers in one hop, and so are runs of slashes inside a path: the router matches no route for a path with an empty segment and rendered an empty page with 200, which a search engine reads as a page that exists. `/draft/enable//contact`, an address of the previous site's editor preview that the Wayback Machine captured, therefore answers 301 to `/draft/enable/contact` and that answers 404, as [§5.5](#55-left-to-answer-404) leaves `/draft/**`. Both are done in one hop by one function, `normalizePath` in `src/lib/normalizePath.ts`, which [§8](#8-tasks) T9's check shares. `/home` is a route rule. The page route's `<Navigate>` for the `home` slug ([001§3.8](../001-design-v2-modules/SPEC.md#38-home-page)) stays for navigations inside the app, which never reach the server; on the server the rule answers first, so a crawler sees a 301 and not the `Navigate`'s 302.
 
@@ -212,32 +212,32 @@ The table is drawn from every address [§7](#8-tasks) T1 and T2 found that the n
 
 A gallery target with a tag uses the filter parameter, JSON-encoded as every query parameter is ([000§16](../000-initial/SPEC.md#16-shared-utilities)): `/gallery?galleryFilterTag=%22Birthday%22`. Its canonical address is `/gallery` ([§3.3](#33-canonical-address)), so the filtered address is where a visitor lands and not something that is indexed.
 
-| From                                                                                                                                                     | To                               | Basis                                                                                                     |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `/about-us`, `/about-us/page/**`, `/About_Us.html`                                                                                                       | `/about`                         | Renamed                                                                                                   |
-| `/about-website`                                                                                                                                         | `/about`                         | The note about the Next.js site; the nearest page                                                         |
-| `/policies-and-pricing`, `/cake-pricing`, `/order-policies`, `/delivery-and-order-policies`                                                              | `/contact`                       | No page holds the policies or prices; the contact page's steps carry the quote, the deposit, and delivery |
-| `/schedule-your-tasting`, `/schedule-tasting`, `/products/schedule-tasting`                                                                              | `/contact`                       | A tasting is booked by a request                                                                          |
-| `/5-tips-successfully-ordering-custom-cake`                                                                                                              | `/contact`                       | An article on ordering; ordering starts on the contact page                                               |
-| `/contact/page/**`, `/Contact_Us.html`, `/Location.html`                                                                                                 | `/contact`                       | The contact page's paged and earlier addresses                                                            |
-| `/cake-pricing-flavors`, `/cake-pricing-flavors/page/**`, `/cake-flavors`                                                                                | `/flavors`                       | The 2019–2023 flavor page, which the Next.js site's own content still linked to, and its legacy redirect  |
-| `/product/weddings`, `/weddings/page/**`, `/products/wondrous-wedding-cakes`, `/wondrous-wedding-cakes`, `/Wedding_Cake_Info.html`                       | `/weddings`                      | Wedding product pages                                                                                     |
-| `/the-history-of-wedding-cakes`, `/things-to-consider-when-choosing-the-perfect-wedding-cake`, `/things-consider-choosing-perfect-wedding-cake`          | `/weddings`                      | The blogs' wedding articles                                                                               |
-| `/product/birthday-cakes`, `/birthday-cakes`, `/birthday-cakes/page/**`, `/products/brilliant-birthday-cakes`, `/Birthdays.html`                         | `/gallery`, tag Birthday         | Product page → gallery filter                                                                             |
-| `/product/childrens-cake`, `/childrens-cake`, `/childrens-cake/page/**`                                                                                  | `/gallery`, tag Children         | Same                                                                                                      |
-| `/product/shower-cakes`, `/shower-cakes`, `/shower-cakes/page/**`, `/products/bridal-and-baby-shower-creations`, `/Showers.html`                         | `/gallery`, tag Shower           | Same                                                                                                      |
-| `/product/special-occasion-cakes`, `/special-occasion-cakes`, `/special-occasion-cakes/page/**`, `/products/sweet-16-cakes`                              | `/gallery`, tag Special Occasion | Same                                                                                                      |
-| `/product/religious-cakes`, `/religious-cakes`, `/religious-cakes/page/**`, `/products/religious-revelations`, `/Religious.html`                         | `/gallery`, tag Religious        | Same                                                                                                      |
-| `/product/holiday-cakes`, `/holiday-cakes`, `/holiday-cakes/page/**`, `/products/holliday-cakes`                                                         | `/gallery`, tag Holiday          | Same                                                                                                      |
-| `/product/cupcakes`, `/cupcakes`, `/cupcakes/page/**`, `/products/cutest-cupcakes-creations`, `/Cupcakes.html`                                           | `/gallery`, tag Cupcakes         | Same                                                                                                      |
-| `/product/cake-pops-cookies`, `/cake-pops-cookies`, `/cake-pops-cookies/page/**`                                                                         | `/gallery`, tag Cake Pops        | Same; the product held both tags, and Cake Pops comes first in its name                                   |
-| `/sculpted-cakes`, `/sculpted-cakes/page/**`                                                                                                             | `/gallery`, tag Sculpted         | The 2019–2023 site's most-captured page after the home page, which `next.config.js` missed                |
-| `/product/naughty-cakes`, `/naughty-cakes`, `/naughty-cakes/page/**`, `/products/naughty-cakes`, `/products/devilish-divorce-cakes`                      | `/gallery`                       | Product pages with no matching tag                                                                        |
-| `/dessert-bars`, `/dessert-bars/page/**`, `/dessert-bar`, `/products/tantalizing-tortes`, `/products/gumpaste-decorations`, `/Gumpaste_Decorations.html` | `/gallery`                       | Same                                                                                                      |
-| `/products`, `/Our_Products.html`                                                                                                                        | `/gallery`                       | The product indexes                                                                                       |
-| `/index.html`                                                                                                                                            | `/`                              | The static site's home page                                                                               |
-| `/favicon.png`                                                                                                                                           | `/favicon.ico`                   | Renamed                                                                                                   |
-| `/preview` | `/admin/index.html` | Was the editor's shortcut; the admin's page itself, because `/admin/` is redirected again by the admin's route rule in a build |
+| From                                                                                                                                                     | To                          | Basis                                                                                                                          |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `/about-us`, `/about-us/page/**`, `/About_Us.html`                                                                                                       | `/about`                    | Renamed                                                                                                                        |
+| `/about-website`                                                                                                                                         | `/about`                    | The note about the Next.js site; the nearest page                                                                              |
+| `/policies-and-pricing`, `/cake-pricing`, `/order-policies`, `/delivery-and-order-policies`                                                              | `/contact`                  | No page holds the policies or prices; the contact page's steps carry the quote, the deposit, and delivery                      |
+| `/schedule-your-tasting`, `/schedule-tasting`, `/products/schedule-tasting`                                                                              | `/contact`                  | A tasting is booked by a request                                                                                               |
+| `/5-tips-successfully-ordering-custom-cake`                                                                                                              | `/contact`                  | An article on ordering; ordering starts on the contact page                                                                    |
+| `/contact/page/**`, `/Contact_Us.html`, `/Location.html`                                                                                                 | `/contact`                  | The contact page's paged and earlier addresses                                                                                 |
+| `/cake-pricing-flavors`, `/cake-pricing-flavors/page/**`, `/cake-flavors`                                                                                | `/flavors`                  | The 2019–2023 flavor page, which the Next.js site's own content still linked to, and its legacy redirect                       |
+| `/product/weddings`, `/weddings/page/**`, `/products/wondrous-wedding-cakes`, `/wondrous-wedding-cakes`, `/Wedding_Cake_Info.html`                       | `/weddings`                 | Wedding product pages                                                                                                          |
+| `/the-history-of-wedding-cakes`, `/things-to-consider-when-choosing-the-perfect-wedding-cake`, `/things-consider-choosing-perfect-wedding-cake`          | `/weddings`                 | The blogs' wedding articles                                                                                                    |
+| `/product/birthday-cakes`, `/birthday-cakes`, `/birthday-cakes/page/**`, `/products/brilliant-birthday-cakes`, `/Birthdays.html`                         | `/gallery`, tag Birthday    | Product page → gallery filter                                                                                                  |
+| `/product/childrens-cake`, `/childrens-cake`, `/childrens-cake/page/**`                                                                                  | `/gallery`                  | Product pages whose tag was removed from the gallery                                                                           |
+| `/product/shower-cakes`, `/shower-cakes`, `/shower-cakes/page/**`, `/products/bridal-and-baby-shower-creations`, `/Showers.html`                         | `/gallery`, tag Baby Shower | The nearest tag to the Shower tag, which was removed from the gallery                                                          |
+| `/product/special-occasion-cakes`, `/special-occasion-cakes`, `/special-occasion-cakes/page/**`, `/products/sweet-16-cakes`                              | `/gallery`                  | Product pages whose tag was removed from the gallery                                                                           |
+| `/product/religious-cakes`, `/religious-cakes`, `/religious-cakes/page/**`, `/products/religious-revelations`, `/Religious.html`                         | `/gallery`, tag Religious   | Same                                                                                                                           |
+| `/product/holiday-cakes`, `/holiday-cakes`, `/holiday-cakes/page/**`, `/products/holliday-cakes`                                                         | `/gallery`, tag Holiday     | Same                                                                                                                           |
+| `/product/cupcakes`, `/cupcakes`, `/cupcakes/page/**`, `/products/cutest-cupcakes-creations`, `/Cupcakes.html`                                           | `/gallery`, tag Cupcakes    | Same                                                                                                                           |
+| `/product/cake-pops-cookies`, `/cake-pops-cookies`, `/cake-pops-cookies/page/**`                                                                         | `/gallery`, tag Cake Pops   | Same; the product held both tags, and Cake Pops comes first in its name                                                        |
+| `/sculpted-cakes`, `/sculpted-cakes/page/**`                                                                                                             | `/gallery`, tag Sculpted    | The 2019–2023 site's most-captured page after the home page, which `next.config.js` missed                                     |
+| `/product/naughty-cakes`, `/naughty-cakes`, `/naughty-cakes/page/**`, `/products/naughty-cakes`, `/products/devilish-divorce-cakes`                      | `/gallery`                  | Product pages with no matching tag                                                                                             |
+| `/dessert-bars`, `/dessert-bars/page/**`, `/dessert-bar`, `/products/tantalizing-tortes`, `/products/gumpaste-decorations`, `/Gumpaste_Decorations.html` | `/gallery`                  | Same                                                                                                                           |
+| `/products`, `/Our_Products.html`                                                                                                                        | `/gallery`                  | The product indexes                                                                                                            |
+| `/index.html`                                                                                                                                            | `/`                         | The static site's home page                                                                                                    |
+| `/favicon.png`                                                                                                                                           | `/favicon.ico`              | Renamed                                                                                                                        |
+| `/preview`                                                                                                                                               | `/admin/index.html`         | Was the editor's shortcut; the admin's page itself, because `/admin/` is redirected again by the admin's route rule in a build |
 
 ### 5.5 Left to answer 404
 
@@ -300,7 +300,7 @@ What only the owner can do is recorded so that it is not mistaken for done: veri
 
 ## Known gaps
 
-- **Pages are slow on a phone.** Lighthouse's mobile performance score is 56 on every page, and the largest paint of the home and About pages takes 35–42 seconds on its simulated phone connection ([§8](#8-tasks) T8). `/images/aboutus.png`, drawn on both, is 4.9 MB. The three fonts are TrueType files of 1.2 MB together, where WOFF2 would be about a third of that. One script chunk is 428 KB, about 290 KB of it unused on a first load. The local server sends nothing compressed, which a host does, so the scripts and styles weigh less in production than in the audit. Search ranking reads page speed, so this is SEO's concern too, but the fix is an image and font pipeline and code splitting, which belongs to a feature of its own.
+- **Pages are slow on a phone.** Lighthouse's mobile performance score is 56 on every page, and the largest paint of the home and About pages takes 35–42 seconds on its simulated phone connection ([§8](#8-tasks) T8). The portrait drawn on both was a 4.9 MB PNG when that was measured and is now a JPEG of about 0.4 MB (`/images/aboutus.jpg`); the audit has not been repeated since. Images uploaded in the CMS are still served as they are. The three fonts are TrueType files of 1.2 MB together, where WOFF2 would be about a third of that. One script chunk is 428 KB, about 290 KB of it unused on a first load. The local server sends nothing compressed, which a host does, so the scripts and styles weigh less in production than in the audit. Search ranking reads page speed, so this is SEO's concern too, but the fix is an image and font pipeline and code splitting, which belongs to a feature of its own.
 - **A trailing slash on `/api/contact` is redirected.** The middleware answers `/api/contact/` with 301 as it does every path, and a client that follows it sends a `GET`. Nothing posts to that address.
 - **The server head is a copy of the library's.** `HeadProvider` ([§3.6](#36-rendering-the-head-on-the-server)) writes tags as `@solidjs/meta` 0.29 does, and the browser claims them by the `data-sm` attribute the library expects. An upgrade that changes either is not followed by it.
 

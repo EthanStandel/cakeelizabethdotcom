@@ -16,11 +16,13 @@ import {
   CmsSourceContextProvider,
 } from "~/lib/cms/CmsPathContext";
 import {
+  BATCH_SIZE,
   COLUMN_INDICES,
   createGalleryFilterAnimation,
   DESKTOP_COLS,
   getItemsWithTag,
 } from "./createGalleryFilterAnimation";
+import { GalleryShowMoreButton } from "./GalleryShowMoreButton";
 import { isModalTransitioning } from "~/components/modals/utils/createGalleryModalTransition";
 import { createBreakpoint } from "~/lib/utils/createBreakpoint";
 import "./GalleryModule.css";
@@ -47,10 +49,17 @@ export const GalleryModule: Component<{ shape: GalleryModuleType }> = (
 
   const { galleryFilterTag, getGalleryFilterTagHref } =
     createQueryParamRouting.galleryFilterTag.href();
+  const { galleryShownCount, getGalleryShownCountHref } =
+    createQueryParamRouting.galleryShownCount.href();
   const { getModalHref } = createQueryParamRouting.modal.href();
 
   const presetTag = () => props.shape?.tag ?? null;
   const activeTag = () => presetTag() ?? galleryFilterTag();
+  const shownCount = createMemo(() =>
+    Math.max(BATCH_SIZE, galleryShownCount() ?? BATCH_SIZE),
+  );
+  const getFilterHref = (tag: string | null) =>
+    getGalleryFilterTagHref(tag, getGalleryShownCountHref(null));
   const getItemHref = (imageUrl: string) => {
     const modalHref = getModalHref({ type: "gallery", payload: { imageUrl } });
     const tag = presetTag();
@@ -60,6 +69,9 @@ export const GalleryModule: Component<{ shape: GalleryModuleType }> = (
   const allItems = createMemo(() => galleryData()?.items ?? []);
   const hasItems = createMemo(
     () => getItemsWithTag(presetTag(), allItems()).length > 0,
+  );
+  const hasMoreItems = createMemo(
+    () => getItemsWithTag(activeTag(), allItems()).length > shownCount(),
   );
   const allTags = createMemo(() => galleryTagsData()?.tags ?? []);
   const dateSortedItems = createMemo(() =>
@@ -72,7 +84,12 @@ export const GalleryModule: Component<{ shape: GalleryModuleType }> = (
   const activeColumns = () => (isMobile() ? MOBILE_COLS : DESKTOP_COLS);
 
   const { displayBuckets, leavingIndices, enteringIndices, containerRef } =
-    createGalleryFilterAnimation(activeTag, dateSortedItems, activeColumns);
+    createGalleryFilterAnimation(
+      activeTag,
+      dateSortedItems,
+      activeColumns,
+      shownCount,
+    );
 
   return (
     <Show when={hasItems()}>
@@ -86,7 +103,7 @@ export const GalleryModule: Component<{ shape: GalleryModuleType }> = (
             <Show when={allTags().length > 0 && !presetTag()}>
               <div class="flex flex-wrap gap-2 my-6">
                 <A
-                  href={getGalleryFilterTagHref(null)}
+                  href={getFilterHref(null)}
                   noScroll
                   aria-selected={galleryFilterTag() === null}
                   class="rounded-full px-4 py-1 text-sm @max-dsk:text-base border cursor-pointer border-border text-secondary-foreground hover:border-primary aria-selected:bg-primary aria-selected:text-primary-foreground aria-selected:border-primary button-hover"
@@ -100,7 +117,7 @@ export const GalleryModule: Component<{ shape: GalleryModuleType }> = (
                 >
                   {(tag, _index, cmsProp) => (
                     <A
-                      href={getGalleryFilterTagHref(tag)}
+                      href={getFilterHref(tag)}
                       noScroll
                       aria-selected={galleryFilterTag() === tag}
                       {...cmsProp()}
@@ -197,6 +214,12 @@ export const GalleryModule: Component<{ shape: GalleryModuleType }> = (
                 }}
               </For>
             </ul>
+
+            <Show when={hasMoreItems()}>
+              <GalleryShowMoreButton
+                href={getGalleryShownCountHref(shownCount() + BATCH_SIZE)}
+              />
+            </Show>
           </Suspense>
         </div>
       </section>

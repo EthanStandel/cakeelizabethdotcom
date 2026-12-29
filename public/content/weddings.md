@@ -23,14 +23,14 @@ modules:
     enumerate: true
     items:
       - title: Consultation
-        description: We’ll discuss your vision, theme, and flavors — We offer both
-          sit-down and to-go tastings.
+        description: We’ll discuss your vision, theme, and flavors.
       - title: Design
         description: A custom design tailored to your wedding aesthetic and colors.
       - title: Tasting
-        description: Tastings consist of your choice of up to three flavor combinations.
+        description: We offer both sit-down and to-go tastings, with your choice of up
+          to three flavor combinations.
       - title: Delivery or Pick-up
-        description: Delivery is first come first serve for all orders and includes
+        description: Delivery is first come, first served for all orders and includes
           set-up at your venue.  Pick-up wedding orders are available and we can
           assist with loading desserts into your vehicle for safest
           travels.  Delivery waitlists for wedding dates are available in case

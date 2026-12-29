@@ -3,6 +3,7 @@ import { useLocation } from "@solidjs/router";
 import { cx } from "cva";
 import { Content } from "~/components/Content";
 import { ContentFor } from "~/components/ContentFor";
+import { Link } from "~/components/Link";
 import { navigationSource, useSiteWide } from "~/primitives/SiteWideContext";
 
 const withoutTrailingSlash = (path: string) =>
@@ -32,7 +33,7 @@ export const NavigationLinks: Component<{
                     class={props.itemClass}
                     style={{ "--navigation-link-index": index() }}
                   >
-                    <a
+                    <Link
                       href={link.url}
                       aria-current={
                         isCurrentPage(link.url) ? "page" : undefined
@@ -42,7 +43,7 @@ export const NavigationLinks: Component<{
                       {...cmsProp()}
                     >
                       {label()}
-                    </a>
+                    </Link>
                   </li>
                 ) : null
               }
