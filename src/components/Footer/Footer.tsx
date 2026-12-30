@@ -1,6 +1,7 @@
 import { Component } from "solid-js";
 import { ConstantsShape } from "~/models";
 import { Content } from "~/components/Content";
+import { Link } from "~/components/Link";
 import { Logo } from "~/components/Logo";
 import { CmsSourceContextProvider } from "~/lib/cms/CmsPathContext";
 import { useSiteWide } from "~/primitives/SiteWideContext";
@@ -24,26 +25,26 @@ export const Footer: Component = () => {
               <Content content={constants()} property="phone" type="string">
                 {(phone, cmsProp) => (
                   <li>
-                    <a
+                    <Link
                       href={telephoneHref(phone())}
                       class="underlined-link font-sans text-sm text-secondary-foreground"
                       {...cmsProp()}
                     >
                       {phone()}
-                    </a>
+                    </Link>
                   </li>
                 )}
               </Content>
               <Content content={constants()} property="email" type="string">
                 {(email, cmsProp) => (
                   <li>
-                    <a
+                    <Link
                       href={`mailto:${email()}`}
                       class="underlined-link font-sans text-sm text-secondary-foreground"
                       {...cmsProp()}
                     >
                       {email()}
-                    </a>
+                    </Link>
                   </li>
                 )}
               </Content>

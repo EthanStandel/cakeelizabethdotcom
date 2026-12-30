@@ -4,7 +4,7 @@
 | --- | --- |
 | Status | Implemented |
 | Depends on | [000](../000-initial/SPEC.md), [001](../001-design-v2-modules/SPEC.md), [002](../002-design-v2-header-footer/SPEC.md), [004](../004-module-transitions/SPEC.md), [005](../005-contact-form-email/SPEC.md) |
-| Snapshot | 2026-12-28, commit `46c630b` |
+| Snapshot | 2026-12-29, commit `2529932` |
 
 ## Description
 
@@ -32,8 +32,13 @@ A tested component has a directory of its own, so that its test and baselines ar
 | --- | --- |
 | `npm test` | Every test, against the baselines |
 | `npm run test:update` | Every test, rewriting the baselines that differ |
+| `npm run test:build` | `npm test` on macOS, and nothing but a message elsewhere |
 
 Baselines are generated and checked on macOS only. Font rendering differs between operating systems, so a baseline made on one fails on another; each baseline is named with the platform (`-darwin`), so a run elsewhere reports missing baselines rather than false differences.
+
+`prebuild` runs `test:build`, in `scripts/test-before-build.ts`, so a failing test stops a build made on macOS. Vercel builds on Linux, where the tests are skipped: a deployment, including one started by an edit in the CMS, is not held back by a failing test. Running them there would need a second set of baselines and a Chromium installed in every build.
+
+A commit runs the whole build first, through the Husky hook `.husky/pre-commit`, and is stopped when the build fails. `npm install` sets the hook up through the `prepare` script. A build writes the production `public/admin/config.yml`, so the hook ends by generating the development one again, whether the build passed or not; otherwise the admin of a running dev server would switch to the production backend. The build reads the working tree and not the index, so changes left out of the commit are checked with it. An edit in the CMS is committed through GitHub and never runs the hook.
 
 ## 2. The render helper
 
@@ -102,6 +107,7 @@ Every test runs in both. Each module's layout differs across the one breakpoint 
 - The browser emulates `prefers-reduced-motion: reduce`, which turns off the modules' arrival ([004](../004-module-transitions/SPEC.md)), and the screenshot option disables animations and hides the text caret.
 - `settle` waits for two frames in a row with no fetch in flight, since one finished fetch often starts the next (the manifest, then each entry it lists). It then waits for the fonts and for every image to decode. The gallery fills its columns only in the browser ([000§14](../000-initial/SPEC.md#14-gallery-module)), so its images arrive after the first render.
 - The test page is an iframe the size of the viewport, and what lies below its fold is never painted. Before comparing an element taller than the viewport, `expectScreenshot` grows the viewport to the element's height and restores it when the test ends.
+- The pointer stays where the last click left it, even into the next test file, and a button drawn under it would be captured in its hover state. `render` first moves it off the page, through the `movePointerAway` command in `vitest.config.ts`.
 - The page hides its scrollbar, which would otherwise take width from the mobile viewport.
 - Vitest compares only once two screenshots in a row match, so a state still changing, such as the contact form's errors growing in, is not captured midway.
 

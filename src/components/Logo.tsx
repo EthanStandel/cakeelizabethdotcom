@@ -1,5 +1,6 @@
 import { Component } from "solid-js";
 import { Content } from "~/components/Content";
+import { Link } from "~/components/Link";
 import { HOME_PAGE_PATH } from "~/models/Page.shape";
 import { useSiteWide } from "~/primitives/SiteWideContext";
 
@@ -9,7 +10,7 @@ export const Logo: Component<{ onClick?: () => void }> = (props) => {
   return (
     <Content content={constants()} property="logo" type="string">
       {(logo, cmsProp) => (
-        <a
+        <Link
           href={HOME_PAGE_PATH}
           class="shrink-0"
           onClick={() => props.onClick?.()}
@@ -20,7 +21,7 @@ export const Logo: Component<{ onClick?: () => void }> = (props) => {
             class="h-12 w-auto"
             {...cmsProp()}
           />
-        </a>
+        </Link>
       )}
     </Content>
   );

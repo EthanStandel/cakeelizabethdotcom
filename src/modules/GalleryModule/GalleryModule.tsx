@@ -1,5 +1,4 @@
 import { Component, createMemo, For, Show, Suspense } from "solid-js";
-import { A } from "@solidjs/router";
 import { cx } from "cva";
 import { createQueryParamRouting } from "~/lib/utils/QueryParamSchemas";
 import { GalleryModuleType } from "~/models/modules/GalleryModule.shape";
@@ -11,6 +10,7 @@ import { seededRandom } from "~/lib/utils/seededRandom";
 import { compareDatesDescending } from "~/lib/utils/compareDatesDescending";
 import { Content } from "~/components/Content";
 import { ContentFor } from "~/components/ContentFor";
+import { Link } from "~/components/Link";
 import {
   CmsPathContextProvider,
   CmsSourceContextProvider,
@@ -102,21 +102,21 @@ export const GalleryModule: Component<{ shape: GalleryModuleType }> = (
           <Suspense>
             <Show when={allTags().length > 0 && !presetTag()}>
               <div class="flex flex-wrap gap-2 my-6">
-                <A
+                <Link
                   href={getFilterHref(null)}
                   noScroll
                   aria-selected={galleryFilterTag() === null}
                   class="rounded-full px-4 py-1 text-sm @max-dsk:text-base border cursor-pointer border-border text-secondary-foreground hover:border-primary aria-selected:bg-primary aria-selected:text-primary-foreground aria-selected:border-primary button-hover"
                 >
                   All
-                </A>
+                </Link>
                 <ContentFor
                   each={galleryTagsData()}
                   field="tags"
                   source={{ collection: TagsShape.name, slug: "main" }}
                 >
                   {(tag, _index, cmsProp) => (
-                    <A
+                    <Link
                       href={getFilterHref(tag)}
                       noScroll
                       aria-selected={galleryFilterTag() === tag}
@@ -124,7 +124,7 @@ export const GalleryModule: Component<{ shape: GalleryModuleType }> = (
                       class="rounded-full px-4 py-1 text-sm @max-dsk:text-base border cursor-pointer border-border text-secondary-foreground hover:border-primary aria-selected:bg-primary aria-selected:text-primary-foreground aria-selected:border-primary button-hover"
                     >
                       {tag}
-                    </A>
+                    </Link>
                   )}
                 </ContentFor>
               </div>
@@ -174,7 +174,7 @@ export const GalleryModule: Component<{ shape: GalleryModuleType }> = (
                                 <CmsPathContextProvider
                                   value={`items.${originalIndex}`}
                                 >
-                                  <A
+                                  <Link
                                     href={getItemHref(item().image ?? "")}
                                     noScroll
                                     class="block button-hover rounded-2xl overflow-hidden min-h-0"
@@ -202,7 +202,7 @@ export const GalleryModule: Component<{ shape: GalleryModuleType }> = (
                                         />
                                       )}
                                     </Content>
-                                  </A>
+                                  </Link>
                                 </CmsPathContextProvider>
                               </CmsSourceContextProvider>
                             </div>

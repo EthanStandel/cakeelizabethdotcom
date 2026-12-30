@@ -1,8 +1,6 @@
-import { A, AnchorProps } from "@solidjs/router";
 import { cx } from "cva";
-import { Component, Show, splitProps } from "solid-js";
-import { Link } from "~/components/Link";
-import { hasProtocol } from "~/lib/utils/hasProtocol";
+import { Component, splitProps } from "solid-js";
+import { Link, LinkProps } from "~/components/Link";
 
 const textButtonBase =
   "uppercase inline-flex tracking-wide text-sm @max-dsk:text-base px-6 py-4 border hover:brightness-90 rounded-full @max-dsk:flex-[1_1_auto] text-center button-hover justify-center gap-2";
@@ -26,28 +24,15 @@ const variants = {
   icon: iconLinkButtonClass,
 };
 
-// The router's `A` resolves every href as a path of the site, so an href that
-// carries its own protocol (tel:, mailto:, https:) renders as a `Link`.
 export const LinkButton: Component<
-  { variant?: keyof typeof variants } & AnchorProps
+  { variant?: keyof typeof variants } & LinkProps
 > = (props) => {
-  const [local, routerAnchorProps] = splitProps(props, ["variant", "class"]);
-  const [, plainAnchorProps] = splitProps(routerAnchorProps, [
-    "state",
-    "replace",
-    "noScroll",
-    "activeClass",
-    "inactiveClass",
-    "end",
-  ]);
-  const className = () => cx(variants[local.variant ?? "primary"], local.class);
+  const [local, linkProps] = splitProps(props, ["variant", "class"]);
 
   return (
-    <Show
-      when={hasProtocol(props.href)}
-      fallback={<A {...routerAnchorProps} class={className()} />}
-    >
-      <Link {...plainAnchorProps} class={className()} />
-    </Show>
+    <Link
+      {...linkProps}
+      class={cx(variants[local.variant ?? "primary"], local.class)}
+    />
   );
 };

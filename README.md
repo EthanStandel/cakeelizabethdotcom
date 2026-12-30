@@ -36,7 +36,19 @@ npm test
 npm run test:update
 ```
 
-Screenshot tests compare every module, the header and the footer with committed baselines. Each test is a `*.test.tsx` in its component's directory that renders the component directly, with its baselines in a `__screenshots__` folder next to it; `npm run test:update` rewrites the baselines that changed. They are described in [012](specs/012-module-screenshot-tests/SPEC.md).
+Screenshot tests compare every module, the header and the footer with committed baselines. Each test is a `*.test.tsx` in its component's directory that renders the component directly, with its baselines in a `__screenshots__` folder next to it; `npm run test:update` rewrites the baselines that changed. `npm run build` runs the tests first on macOS and stops if one fails; on Vercel they are skipped. They are described in [012](specs/012-module-screenshot-tests/SPEC.md).
+
+## Lint
+
+```bash
+npm run lint
+```
+
+`npm run build` runs this first and stops if it fails. The only rule keeps every link going through the shared `Link` component, described in [017§2](specs/017-social-links/SPEC.md#2-one-link-component).
+
+## Commit
+
+Every commit runs `npm run build` first and stops if it fails, through a [Husky](https://typicode.github.io/husky/) hook that `npm install` sets up. `git commit --no-verify` skips it. It is described in [012§1](specs/012-module-screenshot-tests/SPEC.md#1-tooling).
 
 ## Deploy
 

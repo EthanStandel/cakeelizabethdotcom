@@ -1,0 +1,3 @@
+# Stops a commit whose build fails, lint and tests included, then restores the dev CMS config that a build overwrites
+trap 'npm run --silent generate:cms:dev > /dev/null' EXIT
+npm run build

@@ -3,9 +3,15 @@ import { MemoryRouter } from "@solidjs/router";
 import { JSX, Suspense } from "solid-js";
 import { render as renderToDom } from "solid-js/web";
 import { expect, onTestFinished, test } from "vitest";
-import { page, type Locator } from "vitest/browser";
+import { commands, page, type Locator } from "vitest/browser";
 import { SiteWideProvider } from "~/primitives/SiteWideContext";
 import { respondWithSampleContent } from "./sampleContent";
+
+declare module "vitest/browser" {
+  interface BrowserCommands {
+    movePointerAway: () => Promise<void>;
+  }
+}
 
 const SETTLED_FRAMES = 2;
 const RENDERED_TEST_ID = "rendered";
@@ -19,9 +25,7 @@ const browserFetch = window.fetch;
 window.fetch = async (...args) => {
   pendingFetches++;
   try {
-    return (
-      respondWithSampleContent(args[0]) ?? (await browserFetch(...args))
-    );
+    return respondWithSampleContent(args[0]) ?? (await browserFetch(...args));
   } finally {
     pendingFetches--;
   }
@@ -43,7 +47,9 @@ export async function settle() {
   );
 }
 
+// The pointer first leaves the page, because it stays where an earlier test clicked and would hover whatever is drawn there.
 export async function render(ui: () => JSX.Element) {
+  await commands.movePointerAway();
   const container = document.body.appendChild(document.createElement("div"));
   container.dataset.testid = RENDERED_TEST_ID;
   const dispose = renderToDom(

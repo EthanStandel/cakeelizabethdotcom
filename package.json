@@ -2,6 +2,7 @@
   "name": "example-basic",
   "type": "module",
   "scripts": {
+    "prepare": "husky",
     "generate:cms": "tsx scripts/generate-cms-config.ts",
     "generate:cms:dev": "tsx scripts/generate-cms-config.ts --dev",
     "validate:content": "tsx scripts/validate-content.ts",
@@ -12,12 +13,14 @@
     "dev": "concurrently --names \"CLIENT,ADMIN,DECAP,CMS\" --hide \"DECAP\" --pad-prefix --prefix-colors \"cyan,magenta,yellow,green\" \"NODE_OPTIONS=--inspect vite dev\" \"npm run dev:admin\" \"decap-server\" \"npm run dev:cms\"",
     "dev:admin": "vite dev --config vite.config.admin.ts",
     "dev:cms": "tsx scripts/generate-cms-config.ts --dev --watch",
-    "prebuild": "npm run validate:env && npm run generate:cms && npm run build:admin && npm run validate:content && npm run validate:redirects",
+    "prebuild": "npm run lint && npm run test:build && npm run validate:env && npm run generate:cms && npm run build:admin && npm run validate:content && npm run validate:redirects",
     "build": "vite build && vite build --config vite.config.admin.ts",
     "build:admin": "vite build --config vite.config.admin.ts",
     "start": "node .output/server/index.mjs",
     "preview": "vite preview",
+    "lint": "eslint src",
     "test": "vitest run",
+    "test:build": "tsx scripts/test-before-build.ts",
     "test:update": "vitest run --update"
   },
   "dependencies": {
@@ -45,9 +48,12 @@
   "devDependencies": {
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^25.8.0",
+    "@typescript-eslint/parser": "^8.79.0",
     "@vitest/browser-playwright": "^5.0.5",
     "concurrently": "^9.2.1",
     "decap-server": "^3.7.0",
+    "eslint": "^10.17.0",
+    "husky": "^9.1.7",
     "js-yaml": "^4.1.1",
     "playwright": "^1.64.1",
     "prettier": "^3.9.5",
