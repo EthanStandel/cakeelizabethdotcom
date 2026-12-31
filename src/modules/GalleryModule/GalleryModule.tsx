@@ -1,3 +1,4 @@
+// The photo gallery: its tag filters, its uneven columns and the links that open each photo
 import { Component, createMemo, For, Show, Suspense } from "solid-js";
 import { cx } from "cva";
 import { createQueryParamRouting } from "~/lib/utils/QueryParamSchemas";

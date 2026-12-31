@@ -28,6 +28,31 @@ When a change alters behavior a spec describes, update that spec in the same cha
 
 When referring to a spec section (`§N` or `§N.M`) in a reply to the user, link it to the spec file at the heading's line, e.g. `[§4.1](specs/000-initial/SPEC.md:88)`, so the section can be opened directly. A criterion (`GAC§N`) links to its line the same way, e.g. `[GAC§3](specs/GLOBAL_ACCEPTANCE_CRITERIA.md:9)`. Never mention a section number bare.
 
+## Explaining files
+
+Every file in `src/`, `scripts/` and `admin/` says why it exists. Anything else at the root, whether a file or a directory, is decided case by case: ask before documenting a new one, and keep the descriptions that are already there.
+
+The reason goes in one of two places:
+
+- **A first-line comment**, in any file that can hold one: a single line about as long as `// Tells real music videos from lyric or audio uploads, with a YouTube search as the last resort`. Only lines that must come first stay above it, such as a shebang. Where a file's role is standard, such as `src/middleware.ts`, leave the role out and say what this one does. When a change makes the line untrue, update it in the same change.
+- **A `README.md` in the same directory**, for a file that cannot hold comments, such as JSON or CSV. Create it or add to it.
+
+These need neither:
+
+- Markdown files, which explain themselves.
+- Assets, such as images, fonts and screenshot baselines.
+- Common standard files: `.gitignore`, `.prettierrc.json`, `package.json`, `package-lock.json`, `tsconfig.json` and the like.
+- Standardized directories, such as `.claude`, `.husky`, `.vscode` and `.git`, and the files in them.
+- Barrel files: an `index.ts` that only re-exports.
+- Entry points that are clear from the file name: any `index.html`, `src/app.tsx`, `src/app.css`, `src/entry-client.tsx`, `src/entry-server.tsx`, `src/global.d.ts` and the like. One whose name doesn't show it, such as `admin/admin.tsx`, gets a line saying that it is an entry point.
+- A file whose name already says everything the line would, such as `Footer.tsx`. Use judgement here.
+- `.env*` files. Instead, `.env.example` says above each key what it is for and which values are valid; update it whenever a key or how it is read changes.
+- A test beside the file it tests and named after it: `x.test.tsx` beside `x.tsx`.
+
+Leave files that a tool generates unedited, and give a brief overview of them in a `README.md` instead.
+
+Before adding a comment or a `README.md`, check that nothing will trip over it: some tools read every file in a folder, fingerprint contents or reject comments. In that case the reason goes in the `README.md` of the nearest safe parent directory. Here that applies to `public/`, which is served as it is, and above all to `public/content/`, where every `.md` file is a page.
+
 ## Playwright screenshots
 
 When taking screenshots with the Playwright MCP server, always pass a filename with the `.playwright-mcp/` directory prefix (e.g. `filename: ".playwright-mcp/my-screenshot.png"`) so they don't land in the project root.
@@ -62,7 +87,7 @@ Allowlisted shortenings (rare exceptions): `dsk` (desktop), `mbl` (mobile).
 
 ### Comments
 
-No inline comments. Comments may only appear directly above a function declaration, and only to note a non-obvious default or behavior choice (e.g. `createBreakpoint` defaults to mobile on server renders) — never to restate what the function does. Prefer a self-documenting function name over a comment explaining behavior.
+No inline comments. Below the file's first-line comment ([Explaining files](#explaining-files)), comments may only appear directly above a function declaration, and only to note a non-obvious default or behavior choice (e.g. `createBreakpoint` defaults to mobile on server renders) — never to restate what the function does. Prefer a self-documenting function name over a comment explaining behavior.
 
 ### File and JSX size limits
 

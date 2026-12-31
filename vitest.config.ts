@@ -1,3 +1,4 @@
+// Runs the screenshot tests in a real browser at a desktop and a mobile width
 import { resolve } from "node:path";
 import { defineConfig } from "vitest/config";
 import { playwright } from "@vitest/browser-playwright";

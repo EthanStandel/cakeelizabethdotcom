@@ -1,3 +1,4 @@
+// Tells the code which layout is showing, for what CSS alone cannot switch between desktop and mobile
 import { createSignal, onCleanup, onMount, type Accessor } from "solid-js";
 import { isServer } from "solid-js/web";
 

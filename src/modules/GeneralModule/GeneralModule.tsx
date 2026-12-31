@@ -1,3 +1,4 @@
+// Shows free-form sections one below another, for content that no other module fits
 import { Component, Show } from "solid-js";
 import { GeneralModuleType } from "~/models/modules/GeneralModule.shape";
 import { Content } from "~/components/Content";

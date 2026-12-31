@@ -1,3 +1,4 @@
+// Fetches CMS content and checks it against its model, on the server and in the browser alike
 import { getRequestEvent, isServer } from "solid-js/web";
 import type {
   CollectionDefinition,

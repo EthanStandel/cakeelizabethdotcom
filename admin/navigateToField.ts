@@ -1,3 +1,4 @@
+// Opens and focuses the editor field behind whatever was clicked in the preview, which Decap has no API for
 import { createMessageHandler } from "~/lib/cms/messages";
 import { localStorageKeys } from "./localStorageKeys";
 

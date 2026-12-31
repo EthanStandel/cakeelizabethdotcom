@@ -1,3 +1,4 @@
+// Walks through a process as large numbered steps from top to bottom
 import { Component } from "solid-js";
 import { VerticalStepperModuleType } from "~/models/modules/VerticalStepperModule.shape";
 import { Content } from "~/components/Content";

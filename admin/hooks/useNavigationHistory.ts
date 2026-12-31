@@ -1,3 +1,4 @@
+// Keeps the preview's own back and forward history, apart from the admin's
 import { useRef, useState } from "react";
 
 export interface NavigationHistory {

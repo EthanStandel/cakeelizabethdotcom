@@ -1,3 +1,4 @@
+// Renders a CMS list and tells everything inside each item where in the entry it came from
 import { For, Accessor, JSX } from "solid-js";
 import {
   CmsPathContextProvider,

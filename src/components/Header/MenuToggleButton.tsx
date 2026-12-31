@@ -1,3 +1,4 @@
+// Opens and closes the mobile menu, with an icon that turns from three lines into a cross
 import { Component } from "solid-js";
 import { cx } from "cva";
 import { useCmsFieldProps } from "~/lib/cms/CmsPathContext";

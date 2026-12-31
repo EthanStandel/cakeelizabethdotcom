@@ -1,3 +1,4 @@
+// Renders one CMS value as text or Markdown, tied to its field so that a click in the preview opens it
 import type { JSX } from "solid-js";
 import get from "lodash/get";
 import { marked } from "marked";

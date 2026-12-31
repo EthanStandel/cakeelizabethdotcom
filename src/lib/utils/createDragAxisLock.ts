@@ -1,3 +1,5 @@
+// Tells a sideways swipe from a vertical drag, so that only one of the modal's two gestures responds
+
 export type DragAxis = "x" | "y";
 
 const AXIS_LOCK_THRESHOLD_PX = 8;

@@ -1,3 +1,4 @@
+// Matches each module type in the CMS to the component that draws it
 import { Component } from "solid-js";
 import { ModuleRegistryType } from "~/models/ModuleRegistry.shape";
 import { HeroModule } from "./HeroModule";

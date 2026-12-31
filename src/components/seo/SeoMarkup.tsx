@@ -1,3 +1,4 @@
+// Writes what search engines and social cards read about a page: title, description, share image and business details
 import { Link, Meta, Title } from "@solidjs/meta";
 import { createAsync } from "@solidjs/router";
 import { Component, Show } from "solid-js";

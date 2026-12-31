@@ -1,3 +1,4 @@
+// First step of the CMS login: sends the editor to GitHub
 import type { APIEvent } from "@solidjs/start/server";
 import {
   getOAuthRedirectUri,

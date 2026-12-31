@@ -1,3 +1,4 @@
+// Checks a contact request on the server and emails it to the studio, dropping what the honeypot caught
 import mailer from "@sendgrid/mail";
 import { NoHydration, renderToString } from "solid-js/web";
 import { ContactEmail } from "./ContactEmail";

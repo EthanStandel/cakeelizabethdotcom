@@ -19,6 +19,8 @@ npm run dev
 
 The processes this starts, their ports, and debugging are described in [000§4](specs/000-initial/SPEC.md#4-local-development).
 
+[`.mcp.json`](.mcp.json) gives Claude Code a Playwright browser, for checking its changes in the running site.
+
 ## Build
 
 ```bash
@@ -45,6 +47,14 @@ npm run lint
 ```
 
 `npm run build` runs this first and stops if it fails. The only rule keeps every link going through the shared `Link` component, described in [017§2](specs/017-social-links/SPEC.md#2-one-link-component).
+
+## Type check
+
+```bash
+npm run typecheck
+```
+
+`npm run build` runs this after the lint and stops if it fails. Every npm script that runs a file from `scripts/`, `npm run dev` included, checks that folder on its own first. Both are described in [018](specs/018-type-checks/SPEC.md).
 
 ## Commit
 

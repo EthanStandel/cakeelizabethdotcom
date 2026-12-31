@@ -1,3 +1,4 @@
+// Models a short list of titled items set side by side
 import z from "zod";
 import { fields } from "~/lib/cms/define";
 

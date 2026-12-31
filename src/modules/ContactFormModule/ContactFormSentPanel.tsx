@@ -1,3 +1,4 @@
+// Thanks the visitor by name once the form is sent, and offers the form again
 import { Component, onMount } from "solid-js";
 import { cx } from "cva";
 import { ContactFormModuleType } from "~/models/modules/ContactFormModule.shape";

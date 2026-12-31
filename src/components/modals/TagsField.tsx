@@ -1,3 +1,4 @@
+// Lists a gallery photo's tags as one editable field; nothing imports it since the modal began drawing its own chips
 import { Component, For } from "solid-js";
 import { Content } from "~/components/Content";
 import type { GalleryItemsType } from "~/models/GalleryItems.shape";

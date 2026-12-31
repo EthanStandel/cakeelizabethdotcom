@@ -1,3 +1,4 @@
+// A photo's title, date, description and tags, shared by the modal's desktop and mobile layouts
 import { Accessor, Component, Show } from "solid-js";
 import { Mail } from "lucide-solid";
 import { GalleryItemsType } from "~/models/GalleryItems.shape";

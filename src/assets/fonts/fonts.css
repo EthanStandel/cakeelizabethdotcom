@@ -1,3 +1,5 @@
+/* Declares the site's two typefaces, which are served from public/fonts */
+
 @font-face {
   font-family: "Old Standard TT";
   src: url("/fonts/Old_Standard_TT/OldStandardTT-Regular.ttf") format("truetype");

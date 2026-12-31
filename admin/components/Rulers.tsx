@@ -1,3 +1,4 @@
+// Draws the pixel rulers along the preview, so that its size reads true even when it is scaled down
 import { memo, useRef, useEffect } from "react";
 
 const RULER_SIZE = 20;

@@ -1,3 +1,4 @@
+// Models a set of suggested cake, filling and frosting pairings
 import z from "zod";
 import { fields } from "~/lib/cms/define";
 import { LinkShape } from "../components/Link.shape";

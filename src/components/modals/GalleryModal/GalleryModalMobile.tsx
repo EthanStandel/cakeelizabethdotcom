@@ -1,3 +1,4 @@
+// The modal's mobile layout: photos to swipe through, each with its details in a sheet below
 import { Accessor, Component, createMemo, For, JSX } from "solid-js";
 import { cx } from "cva";
 import { CmsPathContextProvider } from "~/lib/cms/CmsPathContext";

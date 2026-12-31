@@ -1,3 +1,5 @@
+// Keeps the timings, gesture limits and proportions that the gallery and its modal must agree on
+
 export const GALLERY_DURATION_MS = __THEME_DEFAULT_TRANSITION_DURATION_MS__;
 
 // For places where Tailwind classes can't be used (setting ref.style directly)

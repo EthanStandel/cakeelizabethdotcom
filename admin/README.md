@@ -17,7 +17,7 @@ Two Vite servers run in parallel during development:
 vite dev                                             # SolidStart on :5173
 vite dev --config vite.config.admin.ts               # Admin on :5174
 decap-server                                         # Local Git backend, third party tool; output ignored
-tsx scripts/generate-cms-config.ts --dev --watch     # Generates config.yml + watches content for .md changes
+npm run dev:cms                                      # Type-checks scripts/, generates config.yml + watches content for .md changes
 ```
 
 The SolidStart server proxies all `/admin` requests to port 5174 (HTTP + WebSocket). HMR is configured with `clientPort: 5173` so the browser opens its WebSocket back through the proxy rather than directly to 5174. A `301` redirect in `vite.config.ts` handles bare `/admin` → `/admin/` to avoid Vite's "public base URL" message.

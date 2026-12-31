@@ -1,3 +1,4 @@
+// Grows a gallery photo into its modal and shrinks it back, using the browser's View Transitions
 import { createSignal, onMount, type Accessor } from "solid-js";
 import { useSearchParams } from "@solidjs/router";
 

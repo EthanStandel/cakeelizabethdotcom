@@ -1,3 +1,4 @@
+// Fades a page's modules in and out one after another as visitors move between pages
 import { ParentComponent, createContext, useContext } from "solid-js";
 import { cx } from "cva";
 import { createModuleTransition } from "./createModuleTransition";

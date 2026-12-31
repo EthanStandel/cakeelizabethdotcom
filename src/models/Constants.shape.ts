@@ -1,3 +1,4 @@
+// Models the site-wide wording that belongs to no page, such as the site's name, contact details and button labels
 import { defineCollection, fields } from "~/lib/cms/define";
 import z from "zod";
 

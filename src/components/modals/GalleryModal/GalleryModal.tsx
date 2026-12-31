@@ -1,3 +1,4 @@
+// Opens a gallery photo over the page and handles every way of moving between photos: keys, arrows and swipes
 import {
   batch,
   Component,

@@ -1,3 +1,4 @@
+// Opens whichever modal the URL names, so that an open modal can be linked to and closed with Back
 import { Component, Match, Suspense, Switch } from "solid-js";
 import { Portal } from "solid-js/web";
 import { GalleryModal } from "./GalleryModal";

@@ -1,3 +1,4 @@
+// Lists every flavor on offer by category, from the shared flavor entry
 import { Component, createMemo, Show } from "solid-js";
 import { Dynamic } from "solid-js/web";
 import { cx } from "cva";

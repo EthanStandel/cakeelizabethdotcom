@@ -1,3 +1,4 @@
+// Replaces Decap's preview pane with the real site in a small browser of its own
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BrowserNavBar } from "./components/BrowserNavBar";
 import { PreviewFrame, PreviewFrameHandle } from "./components/PreviewFrame";

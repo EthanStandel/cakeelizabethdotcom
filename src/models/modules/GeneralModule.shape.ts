@@ -1,3 +1,4 @@
+// Models free-form content: stacked sections of a title, an image, text and links
 import z from "zod";
 import { fields } from "~/lib/cms/define";
 import { LinkShape } from "../components/Link.shape";

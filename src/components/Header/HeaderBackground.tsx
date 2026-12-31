@@ -1,3 +1,4 @@
+// The blurred, soft-edged backdrop that grows from behind the header to fill the screen with the mobile menu
 import { Component, For } from "solid-js";
 import { cx } from "cva";
 

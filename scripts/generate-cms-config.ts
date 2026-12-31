@@ -1,3 +1,4 @@
+// Turns the models into the CMS's config.yml and the Markdown content into the JSON the site fetches
 import {
   writeFileSync,
   readFileSync,

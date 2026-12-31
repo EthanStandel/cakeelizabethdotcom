@@ -1,3 +1,4 @@
+// Receives the editor's unsaved changes, so that the preview shows them as they are typed
 import { createSignal, onMount, onCleanup } from "solid-js";
 import type { Accessor } from "solid-js";
 import type { CollectionDefinition, CmsFieldsMap } from "~/lib/cms/types";

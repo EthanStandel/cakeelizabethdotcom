@@ -1,3 +1,4 @@
+// Tracks which CMS entry and field is being rendered, so that a click in the preview can open it in the editor
 import { createContext, createMemo, useContext, ParentProps } from "solid-js";
 import { JSX } from "solid-js/jsx-runtime";
 

@@ -1,3 +1,4 @@
+// The modal's desktop layout: a card with the photo beside its details
 import { Accessor, Component, Show } from "solid-js";
 import { cx } from "cva";
 import { CmsPathContextProvider } from "~/lib/cms/CmsPathContext";

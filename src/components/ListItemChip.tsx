@@ -1,3 +1,4 @@
+// The rounded chip that flavors and gallery tags are listed in
 import type { JSX } from "solid-js";
 import { cx } from "cva";
 

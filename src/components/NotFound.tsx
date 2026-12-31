@@ -1,3 +1,4 @@
+// The not-found page with its 404 status, shared by the routes that can end up without a page
 import { HttpStatusCode } from "@solidjs/start";
 import { Component, Show } from "solid-js";
 import { getCollectionItem } from "~/lib/content";

@@ -1,3 +1,4 @@
+// Models the gallery's tags, the one list that photos, filters and preset galleries choose from
 import { defineCollection, fields } from "~/lib/cms/define";
 import z from "zod";
 

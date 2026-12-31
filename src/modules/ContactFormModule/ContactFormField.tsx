@@ -1,3 +1,4 @@
+// One input of the contact form with its label, hint and error, tied together for screen readers
 import { Component, createUniqueId, Show } from "solid-js";
 import { cx } from "cva";
 import { Content } from "~/components/Content";

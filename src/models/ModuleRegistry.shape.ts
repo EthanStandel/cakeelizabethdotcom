@@ -1,3 +1,4 @@
+// Lists every module an editor can add to a page, the grid included
 import { GridModuleShape, GridModuleType } from "./modules/GridModule.shape";
 import {
   BaseModuleRegistryShape,

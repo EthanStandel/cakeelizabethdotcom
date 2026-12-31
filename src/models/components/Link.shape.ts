@@ -1,3 +1,4 @@
+// Models a link button once, for every module that holds one
 import z from "zod";
 import { fields } from "~/lib/cms/define";
 

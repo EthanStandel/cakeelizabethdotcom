@@ -1,3 +1,4 @@
+// Holds the contact form's rules, shared so that the browser and the server judge a request alike
 import z from "zod";
 
 export const CONTACT_FORM_KEYS = [

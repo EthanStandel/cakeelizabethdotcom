@@ -1,3 +1,4 @@
+// The email the studio receives for each contact form, built from the tables and inline styles that mail apps need
 import { Component, For, JSX, Show } from "solid-js";
 import type { ContactFormValues } from "./contactFormValidation";
 

@@ -1,3 +1,5 @@
+// Types the messages that pass between the admin and the site in its preview
+
 export interface CmsMessageMap {
   "cms-field-focus": { fieldPath: string; collection?: string; slug?: string };
   "cms-route-change": { path: string; source: "push" | "replace" | "pop" };

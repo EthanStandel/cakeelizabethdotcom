@@ -1,3 +1,4 @@
+// Gives the mouse the same drag gestures as touch, even once the pointer leaves the element
 import { onCleanup } from "solid-js";
 
 // Mouse drags attach move/up to window so the drag survives leaving the

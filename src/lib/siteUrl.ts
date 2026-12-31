@@ -1,3 +1,4 @@
+// Reads the site's public address, which canonical links, social cards and the sitemap must spell out in full
 import { query } from "@solidjs/router";
 
 export const readSiteUrl = (): string | undefined =>

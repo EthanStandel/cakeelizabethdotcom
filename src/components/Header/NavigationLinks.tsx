@@ -1,3 +1,4 @@
+// The site's navigation, drawn once and laid out as a row on desktop and as the menu on mobile
 import { Component } from "solid-js";
 import { useLocation } from "@solidjs/router";
 import { cx } from "cva";

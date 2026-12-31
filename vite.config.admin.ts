@@ -1,3 +1,4 @@
+// Builds the CMS admin apart from the site, because it is a React app and the site is a Solid one
 import { defineConfig, type Plugin } from "vite";
 import { resolve } from "path";
 

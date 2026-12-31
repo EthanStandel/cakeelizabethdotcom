@@ -1,3 +1,5 @@
+// Silences the browser dialogs that Decap raises and has no setting for
+
 // Suppress "Changes you made may not be saved." navigation dialog (dev only)
 if (import.meta.env.DEV) {
   const nativeAddEventListener = window.addEventListener.bind(window);

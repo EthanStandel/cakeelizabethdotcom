@@ -1,3 +1,4 @@
+// Decides which photos sit in which column and animates the change when the filter or the count does
 import {
   Accessor,
   createEffect,

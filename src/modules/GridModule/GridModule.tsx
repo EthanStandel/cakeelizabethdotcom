@@ -1,3 +1,4 @@
+// Sets two modules side by side on desktop and stacks them on mobile
 import { Component } from "solid-js";
 import { GridModuleType } from "~/models/modules/GridModule.shape";
 import { ModuleRegistry } from "../ModuleRegistry";

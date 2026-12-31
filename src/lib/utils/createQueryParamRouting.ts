@@ -1,3 +1,4 @@
+// Builds typed readers and links for state kept in the URL, checking each value against its schema
 import { createMemo, type Accessor } from "solid-js";
 import { useLocation, useNavigate, useSearchParams } from "@solidjs/router";
 import type { ZodType, output as ZodOutput } from "zod";

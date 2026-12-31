@@ -1,3 +1,4 @@
+// Models the wording of the not-found page and reserves the address that previews it
 import { defineCollection, fields } from "~/lib/cms/define";
 import { LinkShape } from "./components/Link.shape";
 import z from "zod";

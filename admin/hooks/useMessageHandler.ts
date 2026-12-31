@@ -1,3 +1,4 @@
+// Listens for the messages the previewed site sends, for as long as a component is mounted
 import { useEffect } from "react";
 import { createMessageHandler, type CmsMessageHandlers } from "~/lib/cms/messages";
 

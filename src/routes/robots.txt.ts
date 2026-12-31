@@ -1,3 +1,4 @@
+// Opens the site to search engines on its real host only, so that previews and local builds stay out of results
 import type { APIEvent } from "@solidjs/start/server";
 import { readSiteUrl } from "~/lib/siteUrl";
 

@@ -1,3 +1,4 @@
+// Stops a build whose redirects shadow a page, chain into each other or lead nowhere
 import { matchesRedirectSource, redirects } from "../src/lib/redirects";
 import { isPublicFile, pathOf, readPageAddresses } from "./lib/siteAddresses";
 

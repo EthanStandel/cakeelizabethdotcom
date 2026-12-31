@@ -1,3 +1,4 @@
+// Models the search defaults and business details that no single page owns
 import { defineCollection, fields } from "~/lib/cms/define";
 import z from "zod";
 import { DESCRIPTION_MAX_LENGTH } from "./Page.shape";

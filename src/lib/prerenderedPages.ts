@@ -1,3 +1,4 @@
+// Names the prerendered files, shared by the build that writes them and the middleware that serves them
 import { HOME_PAGE_PATH } from "./pagePaths";
 
 export const PRERENDERED_PAGES_ASSETS = "prerendered-pages";

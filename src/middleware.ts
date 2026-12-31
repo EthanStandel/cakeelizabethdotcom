@@ -1,3 +1,4 @@
+// Tidies the request's address, then answers with the prerendered page if there is one
 import { createMiddleware } from "@solidjs/start/middleware";
 import { getRequestEvent } from "solid-js/web";
 import { serverFetch } from "nitro/app";

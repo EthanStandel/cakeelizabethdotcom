@@ -1,3 +1,4 @@
+// Stops a build whose Markdown content does not match its model
 import { readFileSync, readdirSync } from "node:fs";
 import { resolve, join } from "node:path";
 import matter from "gray-matter";

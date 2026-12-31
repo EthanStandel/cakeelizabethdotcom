@@ -1,3 +1,4 @@
+// Defines a field or a collection once, as both the Zod schema the site reads and the config Decap reads
 import { z } from "zod";
 import type {
   CmsField,

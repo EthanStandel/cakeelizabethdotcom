@@ -1,3 +1,4 @@
+// Adds the redirects, the prerendered pages, the server-only variables and the proxy to the admin
 import { readFileSync } from "node:fs";
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";

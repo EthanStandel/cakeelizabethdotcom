@@ -1,3 +1,4 @@
+// Fetches the content that every page needs once: constants, navigation, SEO defaults and the site's address
 import { createAsync } from "@solidjs/router";
 import { createContext, useContext, ParentProps } from "solid-js";
 import type { Accessor } from "solid-js";

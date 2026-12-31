@@ -1,3 +1,4 @@
+// Models the contact form's wording: its labels, hints, errors and the message shown once it is sent
 import z from "zod";
 import { fields } from "~/lib/cms/define";
 

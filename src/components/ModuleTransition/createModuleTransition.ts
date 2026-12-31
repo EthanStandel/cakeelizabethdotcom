@@ -1,3 +1,4 @@
+// Holds a navigation back until the modules on screen have faded out
 import { Accessor, createEffect, createSignal, on, onCleanup } from "solid-js";
 import {
   BeforeLeaveEventArgs,

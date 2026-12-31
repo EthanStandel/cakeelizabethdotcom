@@ -1,3 +1,4 @@
+// Models the flavors once, for every flavor menu on the site to show
 import { defineCollection, fields } from "~/lib/cms/define";
 import z from "zod";
 

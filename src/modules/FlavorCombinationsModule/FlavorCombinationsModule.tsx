@@ -1,3 +1,4 @@
+// Shows suggested pairings as cards whose rows line up across the page
 import { Component, createMemo, For, Show } from "solid-js";
 import { cx } from "cva";
 import { FlavorCombinationsModuleType } from "~/models/modules/FlavorCombinationsModule.shape";

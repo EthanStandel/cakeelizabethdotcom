@@ -1,3 +1,4 @@
+// The admin's entry point: starts Decap and gives every collection the live site preview
 import CMS from "decap-cms-app";
 import { collectionRegistry } from "../src/models";
 import { buildIframePreviewComponent } from "./IframePreview";

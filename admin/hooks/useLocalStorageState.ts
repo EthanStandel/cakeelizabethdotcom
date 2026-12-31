@@ -1,3 +1,4 @@
+// Keeps a piece of admin state across the reloads and remounts that Decap causes
 import { useState, useEffect, Dispatch, SetStateAction } from "react";
 
 export function useLocalStorageState<T>(

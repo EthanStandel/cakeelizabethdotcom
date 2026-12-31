@@ -1,3 +1,5 @@
+// Sends every address the previous sites used to the page that now holds its content
+
 export type Redirect = { from: string; to: string };
 
 export const REDIRECT_STATUS = 301;

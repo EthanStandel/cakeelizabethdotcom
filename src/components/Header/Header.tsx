@@ -1,3 +1,4 @@
+// The header of every page, whose links become a full-screen menu on mobile
 import { Component, createEffect, createUniqueId, onCleanup } from "solid-js";
 import { cx } from "cva";
 import { ConstantsShape } from "~/models";

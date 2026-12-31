@@ -1,3 +1,5 @@
+// Turns a string into the same random-looking number every time, so that a gallery photo keeps its height between renders
+
 const INITIAL_HASH = 0x811c9dc5;
 export const seededRandom = (seed: string): number => {
   let hash = INITIAL_HASH;

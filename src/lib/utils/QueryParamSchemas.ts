@@ -1,3 +1,4 @@
+// Lists every URL parameter that holds page state, such as the open modal and the gallery's filter
 import z from "zod";
 import { defineQueryParams } from "./createQueryParamRouting";
 

@@ -1,3 +1,4 @@
+// Requests every old address from a running site and checks that each one redirects, answers or is missing as planned
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { normalizePath } from "../src/lib/normalizePath";

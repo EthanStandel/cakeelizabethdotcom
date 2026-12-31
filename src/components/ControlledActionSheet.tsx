@@ -1,3 +1,4 @@
+// The sheet that is dragged up over a gallery photo on mobile to read its details
 import {
   Accessor,
   Component,

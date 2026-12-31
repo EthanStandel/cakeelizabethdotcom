@@ -10,6 +10,9 @@
     "allowJs": true,
     "strict": true,
     "noEmit": true,
+    "skipLibCheck": true,
+    "incremental": true,
+    "tsBuildInfoFile": "../node_modules/.cache/admin.tsbuildinfo",
     "types": ["vite/client"],
     "isolatedModules": true,
     "paths": {

@@ -1,3 +1,4 @@
+// Tells which addresses the site answers, for the two scripts that check redirects
 import { existsSync, readdirSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { PageShape, getPagePath } from "../../src/models/Page.shape";

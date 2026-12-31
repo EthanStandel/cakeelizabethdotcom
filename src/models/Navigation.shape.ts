@@ -1,3 +1,4 @@
+// Models the header's links and its menu button's labels
 import { defineCollection, fields } from "~/lib/cms/define";
 import { LinkShape } from "./components/Link.shape";
 import z from "zod";

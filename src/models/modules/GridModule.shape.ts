@@ -1,3 +1,4 @@
+// Models two modules set side by side, and the share of the width each one takes
 import z from "zod";
 import { fields } from "~/lib/cms/define";
 import { baseModuleFieldGroups } from "../BaseModuleRegistry.shape";

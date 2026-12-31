@@ -1,3 +1,4 @@
+// Second step of the CMS login: trades GitHub's code for a token and hands it to the admin
 import type { APIEvent } from "@solidjs/start/server";
 import {
   OAUTH_STATE_COOKIE,

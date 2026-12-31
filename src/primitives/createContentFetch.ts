@@ -1,3 +1,4 @@
+// Loads CMS content for a component and merges live preview edits into it without a rerender
 import { createAsync, query } from "@solidjs/router";
 import { createEffect, untrack } from "solid-js";
 import { createStore, reconcile } from "solid-js/store";

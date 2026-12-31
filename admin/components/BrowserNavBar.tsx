@@ -1,3 +1,4 @@
+// The preview's toolbar: history buttons, an address bar and the switch between screen sizes
 import { RefObject } from "react";
 import type { ViewScale } from "./PreviewFrame";
 

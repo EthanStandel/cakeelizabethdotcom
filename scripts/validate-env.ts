@@ -1,3 +1,4 @@
+// Stops a build that is missing an environment variable the live site needs
 import { loadEnv } from "vite";
 
 const REQUIRED_VARIABLES = [

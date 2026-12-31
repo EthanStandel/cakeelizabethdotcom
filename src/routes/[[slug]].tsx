@@ -1,3 +1,4 @@
+// Renders every page of the site, the home page included, from the modules its CMS entry lists
 import { Navigate, useLocation, useParams } from "@solidjs/router";
 import { Component, Match, Show, Suspense, Switch } from "solid-js";
 import { getCollectionItem } from "~/lib/content";

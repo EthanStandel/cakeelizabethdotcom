@@ -1,3 +1,4 @@
+// The row of link buttons that several modules and the not-found page end with
 import { Component, Show } from "solid-js";
 import { cx } from "cva";
 import { Content } from "~/components/Content";

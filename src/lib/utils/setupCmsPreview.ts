@@ -1,3 +1,4 @@
+// Makes the site behave as a preview inside the admin: clicks open fields, and navigation is reported back
 import { dispatch, type CmsMessageMap } from "~/lib/cms/messages";
 
 const dispatchToParent = <T extends keyof CmsMessageMap>(

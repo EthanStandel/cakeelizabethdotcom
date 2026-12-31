@@ -1,3 +1,4 @@
+// Sets a few titled items side by side, numbered when their order matters
 import { Component, Show } from "solid-js";
 import { Dynamic } from "solid-js/web";
 import { HorizontalListModuleType } from "~/models/modules/HorizontalListModule.shape";

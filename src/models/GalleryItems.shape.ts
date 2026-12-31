@@ -1,3 +1,4 @@
+// Models the gallery's photos, kept in one entry for the galleries and the modal to share
 import { defineCollection, fields } from "~/lib/cms/define";
 import z from "zod";
 

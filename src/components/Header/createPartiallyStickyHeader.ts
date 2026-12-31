@@ -1,3 +1,4 @@
+// Lets the mobile header scroll away going down and return going up, which CSS sticky cannot do alone
 import debounce from "lodash/debounce";
 import {
   createEffect,

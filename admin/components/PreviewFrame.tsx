@@ -1,3 +1,4 @@
+// Shows the site at a chosen screen size and sends it the editor's unsaved changes
 import {
   useMemo,
   useEffect,

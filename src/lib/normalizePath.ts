@@ -1,3 +1,5 @@
+// Settles the one spelling of each path, shared by the middleware and the redirect check
+
 const ROOT_PATH = "/";
 const ADMIN_PATH_PREFIX = "/admin/";
 

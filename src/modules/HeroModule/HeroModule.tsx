@@ -1,3 +1,4 @@
+// The banner that opens a page or breaks it up, with or without a photo behind it
 import { HeroModuleType } from "~/models/modules/HeroModule.shape";
 import { cx } from "cva";
 import { Eyebrow } from "~/components/Eyebrow";

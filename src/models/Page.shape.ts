@@ -1,3 +1,4 @@
+// Models a page as a title, a list of modules and its search settings
 import { defineCollection, fields } from "~/lib/cms/define";
 import { PAGE_COLLECTION_NAME, getPagePath } from "~/lib/pagePaths";
 import { ModuleRegistryShape } from "./ModuleRegistry.shape";

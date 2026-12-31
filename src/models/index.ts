@@ -1,3 +1,4 @@
+// Registers every collection, which the CMS config, the content checks and the admin are all built from
 import type { CollectionDefinition, CmsFieldsMap } from "~/lib/cms/types";
 import { PageShape } from "./Page.shape";
 import { FlavorCategoriesShape } from "./FlavorCategories.shape";

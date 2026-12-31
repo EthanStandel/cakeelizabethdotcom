@@ -1,3 +1,4 @@
+// Lists the modules that hold no others, apart from the full registry because the grid builds its items from them
 import z from "zod";
 import { fields } from "~/lib/cms/define";
 import { HeroModuleShape } from "./modules/HeroModule.shape";

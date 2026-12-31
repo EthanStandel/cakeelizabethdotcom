@@ -1,3 +1,4 @@
+// The small highlighted line set above a heading
 import { cx } from "cva";
 import { JSX } from "solid-js";
 

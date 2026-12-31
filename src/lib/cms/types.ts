@@ -1,3 +1,4 @@
+// Holds the types shared by the CMS field builders, the config generator and the content fetcher
 import type { z } from "zod";
 
 export type DecapWidget =

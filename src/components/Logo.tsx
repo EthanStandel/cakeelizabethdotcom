@@ -1,3 +1,4 @@
+// The logo that links home, shared by the header and the footer
 import { Component } from "solid-js";
 import { Content } from "~/components/Content";
 import { Link } from "~/components/Link";

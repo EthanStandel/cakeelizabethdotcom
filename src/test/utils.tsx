@@ -1,3 +1,4 @@
+// Renders a component as the site would and screenshots it once it has settled, for every module's tests
 import "~/app.css";
 import { MemoryRouter } from "@solidjs/router";
 import { JSX, Suspense } from "solid-js";

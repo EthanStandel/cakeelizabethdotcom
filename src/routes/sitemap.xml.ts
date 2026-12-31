@@ -1,3 +1,4 @@
+// Lists the pages straight from the CMS, so that a new one is never forgotten
 import type { APIEvent } from "@solidjs/start/server";
 import { getCollection } from "~/lib/content";
 import { readSiteUrl } from "~/lib/siteUrl";

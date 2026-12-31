@@ -1,3 +1,4 @@
+// Stands in for @solidjs/meta's server provider, which leaves duplicate tags in the head
 import { MetaContext, MetaProvider, type MetaContextType } from "@solidjs/meta";
 import type { JSX, ParentComponent } from "solid-js";
 import { escape, isServer, ssr, useAssets } from "solid-js/web";

@@ -1,3 +1,4 @@
+// Models a gallery's heading and the tag it can be limited to; the photos themselves are in GalleryItems
 import z from "zod";
 import { fields } from "~/lib/cms/define";
 import { TagsShape } from "../Tags.shape";

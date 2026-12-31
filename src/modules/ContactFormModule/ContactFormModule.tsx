@@ -1,3 +1,4 @@
+// The contact form, from its first keystroke to the message that it was sent or failed
 import { batch, Component, createMemo, createSignal, Show } from "solid-js";
 import { createStore } from "solid-js/store";
 import { cx } from "cva";

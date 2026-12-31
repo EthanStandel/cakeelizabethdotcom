@@ -1,3 +1,5 @@
+/* Slides gallery photos to their new places when the filter changes, through pseudo-elements Tailwind cannot reach */
+
 /* VT rules target root and pseudo-elements — must stay global */
 :root:active-view-transition-type(gallery-filter) {
   view-transition-name: none;

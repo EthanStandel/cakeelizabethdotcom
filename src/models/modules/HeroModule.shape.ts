@@ -1,3 +1,4 @@
+// Models the banner that opens a page or breaks it up
 import z from "zod";
 import { fields } from "~/lib/cms/define";
 import { LinkShape } from "../components/Link.shape";

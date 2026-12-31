@@ -1,3 +1,4 @@
+// Ends every page with the same CMS-chosen modules, except the pages that opt out
 import { Component, Show } from "solid-js";
 import { getCollectionItem } from "~/lib/content";
 import type { CmsSource } from "~/lib/cms/CmsPathContext";

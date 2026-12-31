@@ -1,3 +1,4 @@
+// Links that look like buttons, with the same styles exported for the real buttons that must match them
 import { cx } from "cva";
 import { Component, splitProps } from "solid-js";
 import { Link, LinkProps } from "~/components/Link";

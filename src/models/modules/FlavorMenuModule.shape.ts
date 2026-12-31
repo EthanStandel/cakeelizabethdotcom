@@ -1,3 +1,4 @@
+// Models how a flavor menu is presented; the flavors themselves are in FlavorCategories
 import z from "zod";
 import { fields } from "~/lib/cms/define";
 

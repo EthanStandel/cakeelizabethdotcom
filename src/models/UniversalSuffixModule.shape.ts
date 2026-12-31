@@ -1,3 +1,4 @@
+// Models the modules that end every page, and the pages that leave them out
 import { defineCollection, fields } from "~/lib/cms/define";
 import { ModuleRegistryShape } from "./ModuleRegistry.shape";
 import { PageShape } from "./Page.shape";

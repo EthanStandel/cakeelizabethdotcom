@@ -1,3 +1,4 @@
+// Hands theme values from app.css to the code at build time, so that each is written only once
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { Plugin } from "vite";

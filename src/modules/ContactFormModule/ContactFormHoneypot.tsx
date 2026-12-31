@@ -1,3 +1,4 @@
+// Catches spam programs with an input that no visitor can see or reach
 import { Component } from "solid-js";
 import { HONEYPOT_KEY } from "./contactFormValidation";
 

@@ -1,3 +1,4 @@
+// Receives the contact form, so that the mail key stays on the server
 import type { APIEvent } from "@solidjs/start/server";
 import {
   ContactFormRequestSchema,

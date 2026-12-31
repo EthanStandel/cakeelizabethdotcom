@@ -1,3 +1,5 @@
+/* Restyles the parts of Decap's editor that its config cannot reach */
+
 :root {
   --highlight-color: #3a69c7;
 }

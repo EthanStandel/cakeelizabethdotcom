@@ -1,3 +1,5 @@
+// Holds what the two steps of the CMS's GitHub login share: its cookie, its addresses and its reply to Decap
+
 export const OAUTH_PROVIDER = "github";
 export const OAUTH_STATE_COOKIE = "cms_oauth_state";
 export const OAUTH_CALLBACK_PATH = "/api/callback";

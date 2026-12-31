@@ -1,3 +1,4 @@
+// Posts the contact form and reduces every kind of failure to a plain yes or no
 import {
   ContactFormRequest,
   ContactFormResponseSchema,
