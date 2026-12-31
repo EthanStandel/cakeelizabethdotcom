@@ -14,7 +14,10 @@ export const readOAuthClient = () => ({
 
 const FORWARDED_PROTO_HEADER = "X-Forwarded-Proto";
 
-// The server sees plain HTTP behind a TLS-terminating proxy, so the scheme the browser used is read from the proxy's header.
+// The request's own address and not SITE_URL, so that login works on whichever
+// domain the admin was opened on. The server sees plain HTTP behind a
+// TLS-terminating proxy, so the scheme the browser used is read from the
+// proxy's header.
 export const getOAuthRedirectUri = (request: Request) => {
   const url = new URL(OAUTH_CALLBACK_PATH, request.url);
   const forwardedProto = request.headers
@@ -25,6 +28,8 @@ export const getOAuthRedirectUri = (request: Request) => {
   return url.href;
 };
 
+// `Lax`, because `Strict` would hold the cookie back on GitHub's redirect to
+// the callback.
 export const serializeStateCookie = (state: string) =>
   `${OAUTH_STATE_COOKIE}=${state}; Path=${OAUTH_STATE_COOKIE_PATH}; Max-Age=${OAUTH_STATE_MAX_AGE_SECONDS}; HttpOnly; Secure; SameSite=Lax`;
 
@@ -49,7 +54,8 @@ const toDecapMessage = (result: OAuthResult) =>
     ? `authorization:${OAUTH_PROVIDER}:success:${JSON.stringify({ token: result.token, provider: OAUTH_PROVIDER })}`
     : `authorization:${OAUTH_PROVIDER}:error:${JSON.stringify({ message: result.message })}`;
 
-// The popup answers only its own origin, which is the admin's, so a page elsewhere that opened it never receives the token.
+// The popup answers only its own origin, which is the admin's, so a page
+// elsewhere that opened it never receives the token.
 export const renderOAuthPage = (result: OAuthResult, headers: HeadersInit = {}) =>
   new Response(
     `<!doctype html><html><head><meta charset="utf-8"></head><body><script>

@@ -18,15 +18,23 @@ const isDev = process.argv.includes("--dev");
 const isWatch = process.argv.includes("--watch");
 const env = loadEnv("production", process.cwd(), "");
 
-type ContentMap = Record<string, Array<{ slug: string; data: Record<string, unknown> }>>;
+type ContentMap = Record<
+  string,
+  Array<{ slug: string; data: Record<string, unknown> }>
+>;
 
 function buildContentMap(): ContentMap {
   const map: ContentMap = {};
   for (const collection of collectionRegistry) {
-    const folderPath = resolve(process.cwd(), collection.collectionConfig.folder);
+    const folderPath = resolve(
+      process.cwd(),
+      collection.collectionConfig.folder,
+    );
     const entries: Array<{ slug: string; data: Record<string, unknown> }> = [];
     if (existsSync(folderPath)) {
-      for (const file of readdirSync(folderPath).filter((f) => f.endsWith(".md"))) {
+      for (const file of readdirSync(folderPath).filter((f) =>
+        f.endsWith(".md"),
+      )) {
         const slug = basename(file, ".md");
         const { data } = matter(readFileSync(join(folderPath, file), "utf8"));
         entries.push({ slug, data });
@@ -37,7 +45,10 @@ function buildContentMap(): ContentMap {
   return map;
 }
 
-function resolveField(field: DecapFieldConfig, contentMap: ContentMap): DecapFieldConfig {
+function resolveField(
+  field: DecapFieldConfig,
+  contentMap: ContentMap,
+): DecapFieldConfig {
   let result = { ...field };
 
   if (result.ref_options) {
@@ -46,31 +57,37 @@ function resolveField(field: DecapFieldConfig, contentMap: ContentMap): DecapFie
       ...new Set(
         entries.flatMap(({ data }) => {
           const val = data[result.ref_options!.field];
-          if (Array.isArray(val)) return val.filter((v): v is string => typeof v === "string");
+          if (Array.isArray(val))
+            return val.filter((v): v is string => typeof v === "string");
           if (typeof val === "string") return [val];
           return [];
-        })
+        }),
       ),
     ].sort();
     delete result.ref_options;
     result.options = options;
   }
 
-  if (result.fields) result.fields = result.fields.map((f) => resolveField(f, contentMap));
-  if (result.types) result.types = result.types.map((f) => resolveField(f, contentMap));
+  if (result.fields)
+    result.fields = result.fields.map((f) => resolveField(f, contentMap));
+  if (result.types)
+    result.types = result.types.map((f) => resolveField(f, contentMap));
   if (result.field) result.field = resolveField(result.field, contentMap);
 
   return result;
 }
 
 function generate() {
-  // Read all content up front so ref_options can be resolved during config generation
+  // Read all content up front so ref_options can be resolved during config
+  // generation
   const contentMap = buildContentMap();
 
   // --- config.yml ---
 
   const config = {
     ...(isDev && { local_backend: true }),
+    // Decap uses `decap-server` instead of the test backend while that is
+    // running; without it, saves stay in memory.
     backend: isDev
       ? { name: "test-repo" }
       : {
@@ -92,21 +109,24 @@ function generate() {
   writeFileSync(configPath, jsYaml.dump(config, { lineWidth: -1 }), "utf8");
 
   console.log(
-    `Generated ${collectionRegistry.length} collection(s) → public/admin/config.yml (${isDev ? "dev" : "build"})`
+    `Generated ${collectionRegistry.length} collection(s) → public/admin/config.yml (${isDev ? "dev" : "build"})`,
   );
 
   // --- cms-manifest.json + per-entry JSON files ---
 
   const manifest = {
     collections: collectionRegistry.map((collection) => {
-      const folderPath = resolve(process.cwd(), collection.collectionConfig.folder);
+      const folderPath = resolve(
+        process.cwd(),
+        collection.collectionConfig.folder,
+      );
       const entries = contentMap[collection.collectionConfig.name] ?? [];
 
       for (const { slug, data } of entries) {
         writeFileSync(
           join(folderPath, `${slug}.json`),
           JSON.stringify(data, null, 2),
-          "utf8"
+          "utf8",
         );
       }
 
@@ -121,7 +141,7 @@ function generate() {
   writeFileSync(
     resolve(process.cwd(), "public/cms-manifest.json"),
     JSON.stringify(manifest, null, 2),
-    "utf8"
+    "utf8",
   );
 
   console.log(`Generated public/cms-manifest.json + per-entry JSON files`);

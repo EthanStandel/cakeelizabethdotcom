@@ -5,7 +5,7 @@ import { playwright } from "@vitest/browser-playwright";
 import type { BrowserCommand } from "vitest/node";
 import tailwindcss from "@tailwindcss/vite";
 import solid from "vite-plugin-solid";
-import { themeTokens } from "./scripts/lib/themeTokens";
+import { themeTokens } from "./scripts/lib/themeTokens.ts";
 
 const SCREENSHOT_DIRECTORY = "__screenshots__";
 
@@ -17,6 +17,8 @@ export default defineConfig({
   resolve: { alias: { "~": resolve(import.meta.dirname, "src") } },
   test: {
     include: ["src/**/*.test.tsx"],
+    // No test runs in Node, but when this is unset the Solid plugin fills in
+    // jsdom and Vitest asks to install it.
     environment: "node",
     browser: {
       enabled: true,
@@ -40,6 +42,7 @@ export default defineConfig({
       expect: {
         toMatchScreenshot: {
           screenshotOptions: { animations: "disabled", caret: "hide" },
+          // Named by platform, because each one draws fonts differently.
           resolveScreenshotPath: ({
             root,
             testFileDirectory,

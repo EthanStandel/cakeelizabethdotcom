@@ -21,6 +21,8 @@ for (const collection of collectionRegistry) {
     const filePath = join(folder, file);
     const raw = readFileSync(filePath, "utf8");
     const { data } = matter(raw);
+    // Through JSON, as the site receives it, because the parser reads an
+    // unquoted date as a Date.
     const servedData = JSON.parse(JSON.stringify(data));
     const result = collection.schema.safeParse(servedData);
 

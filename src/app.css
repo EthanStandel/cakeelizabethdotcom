@@ -40,8 +40,13 @@
   --module-transition-fade: var(--navigation-link-fade);
 }
 
+/* Set by the hero over its photo, which is the only dark surface: the site has
+   no dark theme to follow the system's */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Registered so that it can transition, and inherited so that every layer of
+   the header's background follows that one transition. The resting value is
+   written out because an initial value cannot refer to a token. */
 @property --header-feather {
   syntax: "<length>";
   inherits: true;
@@ -60,6 +65,9 @@
   @apply not-first:mt-5;
 }
 
+/* At the top level of a page a module brings its own width and spacing, and
+   inside a grid the grid does. Telling the two apart here keeps modules from
+   having to know where they are. */
 @utility module-section {
   &:not(:where(.group\/grid-container *)) {
     @apply page-container mt-module-dsk-gap @max-dsk:mt-module-mbl-gap;
@@ -72,6 +80,11 @@
   }
 }
 
+/* The space at the end of a page, held by the last module that shows something.
+   A hero with a rule goes without it, so that its content sits centered between
+   its own rule and the footer's. The first line is for browsers that cannot
+   select the last non-empty module: there, an empty one at the end brings the
+   space back. */
 @utility module-stack {
   @apply pb-module-dsk-gap @max-dsk:pb-module-mbl-gap has-[>:last-child>[data-rule-above]]:pb-0 *:last:*:data-rule-above:mb-0;
 
@@ -90,6 +103,8 @@
   }
 }
 
+/* A class as well as the h3 default, because a flavor menu without a heading
+   makes its categories h2s that must still look like this */
 @utility heading-3 {
   @apply text-xl @dsk:text-2xl not-italic text-secondary-foreground;
 }
@@ -104,6 +119,8 @@
   }
 }
 
+/* The edge the line scales from switches at once while its length animates, so
+   it grows in from the left and leaves to the right */
 @utility link-underline {
   @apply relative after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:origin-right after:scale-x-0 after:bg-primary after:transition-transform hover:after:origin-left hover:after:scale-x-100 aria-[current=page]:after:origin-left aria-[current=page]:after:scale-x-100 starting:aria-[current=page]:after:scale-x-0;
 }
@@ -120,6 +137,9 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Counts the empty modules before each one, so that they leave no gap in the
+   entrance animation. There is a rule for each count because CSS cannot count
+   without a limit: after a fourth empty module, the rest start a step late. */
 [data-module-slot]:not(:has(> * > * > *)) {
   & ~ [data-module-slot] {
     --module-skipped: 1;
@@ -137,6 +157,8 @@
   }
 }
 
+/* Keeps the page from shifting sideways when the gallery modal or the menu
+   hides the scrollbar */
 html {
   scrollbar-gutter: stable;
 }
@@ -151,7 +173,8 @@ body {
   }
 }
 
-/* Prose enabled by default at root */
+/* Prose enabled by default at root, in the base layer because outside of one it
+   would beat every utility class */
 @layer base {
   h1,
   h2,

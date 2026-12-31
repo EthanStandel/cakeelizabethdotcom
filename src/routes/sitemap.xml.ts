@@ -18,6 +18,8 @@ const escapeXml = (text: string) =>
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&apos;");
 
+// Gives no last-modified dates, because content files carry none and a build's
+// date would change on every deploy, which search engines discount.
 const renderSitemap = (addresses: string[]) =>
   [
     '<?xml version="1.0" encoding="UTF-8"?>',

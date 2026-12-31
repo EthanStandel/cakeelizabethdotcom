@@ -40,7 +40,8 @@ const isDev = import.meta.env.DEV;
 
 let manifestCache: { origin: string; manifest: CmsManifest } | undefined;
 
-// The server fetches from the origin the current request reached, because a server-side fetch needs an absolute address; the browser fetches same-origin.
+// The server fetches from the origin the current request reached, because a
+// server-side fetch needs an absolute address; the browser fetches same-origin.
 function getContentOrigin(): string {
   if (!isServer) return "";
   const event = getRequestEvent();
@@ -50,13 +51,17 @@ function getContentOrigin(): string {
   return new URL(event.request.url).origin;
 }
 
-// While Nitro prerenders a page no server listens on the request's origin, so the middleware supplies a fetch that reaches the Nitro app in the same process.
+// While Nitro prerenders a page no server listens on the request's origin, so
+// the middleware supplies a fetch that reaches the Nitro app in the same
+// process.
 function getContentFetch(): ContentFetch {
   if (!isServer) return fetch;
   return getRequestEvent()?.locals.contentFetch ?? fetch;
 }
 
-// Cached per origin for the life of the server process or browser session, since content is static after generate:cms runs; a request under another host name replaces the entry rather than reading it.
+// Cached per origin for the life of the server process or browser session,
+// since content is static after generate:cms runs; a request under another host
+// name replaces the entry rather than reading it.
 async function getManifest(origin: string): Promise<CmsManifest> {
   if (!isDev && manifestCache?.origin === origin) return manifestCache.manifest;
   const fetchOptions: RequestInit = isDev ? { cache: "no-store" } : {};

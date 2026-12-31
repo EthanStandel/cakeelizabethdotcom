@@ -5,6 +5,9 @@ import { HorizontalListModuleType } from "~/models/modules/HorizontalListModule.
 import { Content } from "~/components/Content";
 import { ContentFor } from "~/components/ContentFor";
 
+// `role="list"` because Safari stops announcing a list whose markers are
+// hidden, and the printed number is hidden from screen readers because the list
+// already gives it.
 export const HorizontalListModule: Component<{
   shape: HorizontalListModuleType;
 }> = (props) => (

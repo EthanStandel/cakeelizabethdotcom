@@ -198,6 +198,8 @@ type TextFieldConfig = {
 const limitedString = (maxLength: number | undefined) =>
   maxLength === undefined ? z.string() : z.string().max(maxLength);
 
+// The same limit that Zod checks in the build, so that the admin refuses a text
+// before it is saved.
 const lengthPattern = (
   maxLength: number | undefined,
 ): DecapFieldConfig["pattern"] =>
@@ -416,6 +418,9 @@ export const fields = {
   },
 };
 
+// No field is required at the root, whatever it says itself, because the live
+// preview sends half-written entries. Each label ends in its field's key, which
+// is the only thing the admin can find a clicked field by.
 export function defineCollection<F extends CmsFieldsMap>(opts: {
   name: string;
   label: string;

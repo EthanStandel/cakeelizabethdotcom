@@ -19,6 +19,7 @@ const noMailDelay = () => {
 const wait = (milliseconds: number) =>
   new Promise<void>((resolve) => setTimeout(resolve, milliseconds));
 
+// Added by hand because JSX cannot write one.
 const DOCTYPE = "<!DOCTYPE html>";
 
 const renderContactEmail = (values: ContactFormValues) =>
@@ -29,7 +30,9 @@ const renderContactEmail = (values: ContactFormValues) =>
     </NoHydration>
   ));
 
-// A failure that is not the provider's response can carry the request it was made with, and so the API key and the visitor's values, so only its message, code and response body are logged.
+// A failure that is not the provider's response can carry the request it was
+// made with, and so the API key and the visitor's values, so only its message,
+// code and response body are logged.
 const loggableFailure = (failure: unknown) => {
   if (!(failure instanceof Error)) return failure;
   const { code, response } = failure as Error & {
@@ -45,6 +48,8 @@ const isAccepted = (statusCode: number) =>
 export const sendContactFormEmail = async (
   request: ContactFormRequest,
 ): Promise<boolean> => {
+  // Answered as a failure and not a success, so that a visitor whose browser
+  // filled the hidden input is still shown the address to write to.
   if (request[HONEYPOT_KEY] !== "") return false;
 
   const parsed = ContactFormValuesSchema.safeParse(request);

@@ -8,6 +8,8 @@ import {
 } from "~/lib/githubOAuth";
 
 const AUTHORIZE_URL = "https://github.com/login/oauth/authorize";
+// The scope comes from the address, so only the ones Decap has a use for are
+// passed on to GitHub.
 const ALLOWED_SCOPES = new Set(["repo", "public_repo"]);
 const DEFAULT_SCOPE = "repo";
 const FOUND = 302;

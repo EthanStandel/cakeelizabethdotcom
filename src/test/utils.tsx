@@ -35,7 +35,8 @@ window.fetch = async (...args) => {
 const nextFrame = () =>
   new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
 
-// Settled only after several quiet frames, because one finished fetch often starts the next (the manifest, then each entry it lists).
+// Settled only after several quiet frames, because one finished fetch often
+// starts the next (the manifest, then each entry it lists).
 export async function settle() {
   let quietFrames = 0;
   while (quietFrames < SETTLED_FRAMES) {
@@ -48,7 +49,8 @@ export async function settle() {
   );
 }
 
-// The pointer first leaves the page, because it stays where an earlier test clicked and would hover whatever is drawn there.
+// The pointer first leaves the page, because it stays where an earlier test
+// clicked and would hover whatever is drawn there.
 export async function render(ui: () => JSX.Element) {
   await commands.movePointerAway();
   const container = document.body.appendChild(document.createElement("div"));
@@ -73,7 +75,8 @@ export async function render(ui: () => JSX.Element) {
   return page.getByTestId(RENDERED_TEST_ID);
 }
 
-// The viewport first grows to the element's full height, because the test page is an iframe and what lies below its fold is never painted.
+// The viewport first grows to the element's full height, because the test page
+// is an iframe and what lies below its fold is never painted.
 export async function expectScreenshot(locator: Locator, name: string) {
   const { innerWidth: width, innerHeight: height } = window;
   const elementHeight = Math.ceil(

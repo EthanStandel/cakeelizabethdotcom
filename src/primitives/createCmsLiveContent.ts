@@ -20,6 +20,9 @@ export function createCmsLiveContent<F extends CmsFieldsMap>(
         slug: msgSlug,
         data,
       }) => {
+        // The slug alone would not do: every single-entry collection calls its
+        // entry "main", and since no field is required, a draft of one parses
+        // as an empty draft of the others.
         if (msgCollection !== collection.name || msgSlug !== slug()) return;
         const parsed = collection.schema.safeParse(data);
         if (parsed.success) {

@@ -6,6 +6,8 @@ import { CmsSourceContextProvider } from "~/lib/cms/CmsPathContext";
 import { ConstantsShape } from "~/models";
 import { useSiteWide } from "~/primitives/SiteWideContext";
 
+// Replaces the history entry, so that Back leaves the gallery instead of taking
+// away one batch at a time.
 export const GalleryShowMoreButton: Component<{ href: string }> = (props) => {
   const [constants] = useSiteWide("constants");
 

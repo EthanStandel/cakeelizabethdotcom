@@ -7,6 +7,8 @@ import { ContentFor } from "~/components/ContentFor";
 import { CtaList } from "~/components/CtaList";
 import { useCmsFieldProps } from "~/lib/cms/CmsPathContext";
 
+// Each row is placed by number and not by order, so that a card that leaves one
+// out keeps the others in line with its neighbors.
 const COMBINATION_ROWS = [
   { value: "cake", label: "cakeLabel", rowClass: "row-start-1" },
   { value: "filling", label: "fillingLabel", rowClass: "row-start-2" },

@@ -17,6 +17,8 @@ const BATCH_ROWS = 3;
 export const DESKTOP_COLS = 4;
 export const BATCH_SIZE = DESKTOP_COLS * BATCH_ROWS;
 
+// Always every desktop column, with the extra ones hidden on mobile, so that a
+// change of width never recreates them.
 export const COLUMN_INDICES = Array.from({ length: DESKTOP_COLS }, (_, i) => i);
 
 export type IndexedGalleryItem<T> = T & { originalIndex: number };
@@ -99,6 +101,8 @@ export const createGalleryFilterAnimation = <T extends { tags?: string[] }>(
     listRef.style.transition = "";
   };
 
+  // The list is held at its height while photos leave and arrive, so that the
+  // page below it does not jump up and back.
   const freeze = () => {
     if (!listRef) return;
     clearReleaseTimer();
@@ -183,12 +187,16 @@ export const createGalleryFilterAnimation = <T extends { tags?: string[] }>(
 
         const commit = () => {
           withViewTransition(() => {
+            // In this order, because photos no longer marked as leaving would
+            // expand again before they are gone.
             setDisplayBuckets(newBuckets);
             setLeavingIndices(new Set<number>());
             resizeToSettledHeight();
             setEnteringIndices(new Set<number>(entering));
           }, ["gallery-filter"]);
 
+          // Two frames, so that the entering photos are painted at no height
+          // before they start to grow.
           requestAnimationFrame(() =>
             requestAnimationFrame(() => setEnteringIndices(new Set<number>())),
           );

@@ -5,7 +5,7 @@ import { normalizePath } from "../src/lib/normalizePath";
 import { REDIRECT_STATUS, findRedirect } from "../src/lib/redirects";
 import { isPublicFile, pathOf, readPageAddresses } from "./lib/siteAddresses";
 
-const ADDRESS_LIST = "specs/007-seo/crawl/new-site.csv";
+const ADDRESS_LIST = "scripts/data/redirects/new-site.csv";
 const OK_STATUS = 200;
 const NOT_FOUND_STATUS = 404;
 
@@ -62,7 +62,8 @@ async function checkServed(address: string) {
     : `answered ${response.status}, expected ${OK_STATUS}`;
 }
 
-// A missing address may first be normalized by the middleware, in one hop, to the address that answers 404.
+// A missing address may first be normalized by the middleware, in one hop, to
+// the address that answers 404.
 async function checkMissing(address: string) {
   const path = pathOf(address);
   const normalized = normalizePath(path);

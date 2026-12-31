@@ -74,6 +74,8 @@ const PageContent: Component<{ slug: string }> = (props) => {
   );
 };
 
+// The redirect from the home page's slug is for links followed inside the app:
+// a request to the server is redirected by its route rules before it gets here.
 const Page = () => {
   const params = useParams<{ slug?: string }>();
   const location = useLocation();

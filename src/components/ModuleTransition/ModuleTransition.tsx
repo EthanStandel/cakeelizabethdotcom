@@ -13,6 +13,8 @@ export const moduleArrivalClass = cx(transitionClass, hiddenStartClass);
 const ModuleTransitionContext =
   createContext<ReturnType<typeof createModuleTransition>>();
 
+// Belongs above the part of a page that changes with the address, so that it
+// lasts from one page to the next.
 export const ModuleTransitionProvider: ParentComponent = (props) => (
   <ModuleTransitionContext.Provider value={createModuleTransition()}>
     {props.children}
@@ -29,6 +31,8 @@ const useModuleTransition = () => {
   return moduleTransition;
 };
 
+// The wrapper takes no padding or border, so that a module's margins still
+// collapse through it.
 export const ModuleTransition: ParentComponent<{ index: number }> = (props) => {
   const moduleTransition = useModuleTransition();
 

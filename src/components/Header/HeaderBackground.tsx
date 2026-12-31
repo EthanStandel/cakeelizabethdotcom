@@ -2,12 +2,16 @@
 import { Component, For } from "solid-js";
 import { cx } from "cva";
 
+// The blur steps down in layers because a mask cannot weaken a blur: it only
+// fades it against the sharp page behind it.
 const featherBlurLayerClasses = [
   "backdrop-blur-[2px] mask-b-from-75%",
   "backdrop-blur-xs mask-b-from-50% mask-b-to-75%",
   "backdrop-blur-sm mask-b-from-25% mask-b-to-50%",
 ];
 
+// An element of its own because the header cannot grow itself: a sticky box
+// taller than its track is no longer held at the top of the window.
 export const HeaderBackground: Component<{ isExpanded: boolean }> = (props) => (
   <div
     class={cx(

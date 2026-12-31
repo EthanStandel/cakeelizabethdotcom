@@ -1,4 +1,4 @@
-This file covers how to work in this repository: git, edits, the spec workflow and code style. Architecture and behavior live in the specs, starting from [README.md](README.md).
+This file covers how to work in this repository: git, edits, where reasons are written down and code style. Architecture lives in [docs/architecture.md](docs/architecture.md).
 
 ## Git staging
 
@@ -14,19 +14,15 @@ Prefer targeted edits over full-file overwrites. Rewrite a whole file only when 
 
 Write each table row with exactly one space between a `|` and the cell's content, and `---` for each column of the separator row. Never pad cells to line the columns up: padding makes a change to one cell rewrite every row, so the whole table shows as modified in a diff. In a table that is already padded, write only the rows you add or change this way and leave the others untouched. Do not run Prettier, or any formatter that aligns tables, over a Markdown file.
 
-## Specs
+## Docs
 
-Every engineering and product decision is recorded in a spec. Each spec document has its moment to be read:
+A reason goes in a comment beside the code it explains ([Comments](#comments)). What belongs to no single place in the code goes in `docs/`:
 
-- **Before changing a feature**, read its spec at `specs/NNN-feature-name/SPEC.md` (indexed in [README.md](README.md#specs)), including "Known gaps" and "Accepted gaps". It records why non-obvious details exist (e.g. the gallery filter animation's ordering and timing), which problems are already known, and which of them were deliberately left as they are.
-- **Before any frontend build-out**, read [specs/GLOBAL_ACCEPTANCE_CRITERIA.md](specs/GLOBAL_ACCEPTANCE_CRITERIA.md): the architectural rules every main-application feature must meet, such as CMS-sourced strings, click-to-edit, server rendering, URL state and modules.
-- **Before writing or editing a spec**, read [specs/SPEC_CONVENTIONS.md](specs/SPEC_CONVENTIONS.md): where specs live, what the header holds, and how paths, sections and criteria are cited.
+- [docs/architecture.md](docs/architecture.md): **read before any frontend build-out.** The rules every feature of the site must meet, such as CMS-sourced strings, click-to-edit, server rendering, URL state and modules, and the decisions that span the project.
+- [docs/known-gaps.md](docs/known-gaps.md): **read before changing a feature.** In the same change, remove a gap that was fixed and add one that was found. Mark a gap _accepted_ only when the user decides not to fix it.
+- [docs/launch.md](docs/launch.md): **add to it** whatever can only be done or checked on the live site.
 
-Document a feature before implementing it: when a product change is requested, write it into the spec first and then build it. A change that is only layout, spacing, style, design or aesthetic can be made directly.
-
-When a change alters behavior a spec describes, update that spec in the same change: the body, "Known gaps" (remove what was fixed, add what was found; move a gap to "Accepted gaps" only when the user decides not to fix it), and the status and snapshot rows in its header. A new feature gets a new spec under the next number.
-
-When referring to a spec section (`§N` or `§N.M`) in a reply to the user, link it to the spec file at the heading's line, e.g. `[§4.1](specs/000-initial/SPEC.md:88)`, so the section can be opened directly. A criterion (`GAC§N`) links to its line the same way, e.g. `[GAC§3](specs/GLOBAL_ACCEPTANCE_CRITERIA.md:9)`. Never mention a section number bare.
+Before changing `src/lib/redirects.ts`, read [scripts/data/redirects/README.md](scripts/data/redirects/README.md): how a target is chosen, and which old addresses are left to answer 404.
 
 ## Explaining files
 
@@ -59,11 +55,11 @@ When taking screenshots with the Playwright MCP server, always pass a filename w
 
 ## Code conventions
 
-These are the conventions no spec carries. Architectural rules live in the [global acceptance criteria](specs/GLOBAL_ACCEPTANCE_CRITERIA.md) and are not repeated here; that includes sourcing every perceivable string from the CMS ([GAC§1](specs/GLOBAL_ACCEPTANCE_CRITERIA.md)) and click-to-edit on every rendered CMS value ([GAC§2](specs/GLOBAL_ACCEPTANCE_CRITERIA.md)).
+Architectural rules live in [docs/architecture.md](docs/architecture.md#rules-for-every-feature) and are not repeated here; that includes sourcing every perceivable string from the CMS and click-to-edit on every rendered CMS value.
 
 ### Tailwind responsive variants
 
-Use desktop styles as defaults and `@max-dsk:` to override on mobile. Use `@dsk:` when a style only applies at desktop. Never use `sm:` / `max-sm:` or other built-in Tailwind breakpoints — `@dsk` and `@max-dsk` are the only responsive variants in this project. How the variants resolve against the viewport is in [000§11.2](specs/000-initial/SPEC.md#112-responsive-model).
+Use desktop styles as defaults and `@max-dsk:` to override on mobile. Use `@dsk:` when a style only applies at desktop. Never use `sm:` / `max-sm:` or other built-in Tailwind breakpoints — `@dsk` and `@max-dsk` are the only responsive variants in this project. They are container variants, and `<body>` is the container, so they resolve against the viewport.
 
 ### Magic numbers
 
@@ -87,7 +83,9 @@ Allowlisted shortenings (rare exceptions): `dsk` (desktop), `mbl` (mobile).
 
 ### Comments
 
-No inline comments. Below the file's first-line comment ([Explaining files](#explaining-files)), comments may only appear directly above a function declaration, and only to note a non-obvious default or behavior choice (e.g. `createBreakpoint` defaults to mobile on server renders) — never to restate what the function does. Prefer a self-documenting function name over a comment explaining behavior.
+Below the file's first-line comment ([Explaining files](#explaining-files)), a comment says why something surprising is there: a workaround, an order that matters, a value that looks arbitrary, an obvious alternative that does not work. It is one short sentence or two, directly above what it explains, whether that is a function, a constant, a CSS rule or a single line. Wrap it at 80 columns, over as many lines as it needs: only the file's first-line comment stays on one line whatever its length. For example, above `createBreakpoint`: it reports mobile on the server so that the first client render matches.
+
+What the code does is said by its names. Where a comment would describe behavior, rename or extract instead. When a change makes a comment untrue, update or remove it in the same change.
 
 ### File and JSX size limits
 

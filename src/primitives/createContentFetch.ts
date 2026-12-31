@@ -7,6 +7,7 @@ import type { CollectionDefinition, CmsFieldsMap } from "~/lib/cms/types";
 import type { ContentItem } from "~/lib/content";
 import { createCmsLiveContent } from "./createCmsLiveContent";
 
+// Uncached in development, so that an edit to the content shows at once.
 export function contentQuery<TArgs extends readonly unknown[], T>(
   key: string,
   fn: (...args: TArgs) => Promise<T>
@@ -21,7 +22,8 @@ export function createContentFetch<T>(
   key: string,
   fn: () => Promise<T>
 ): Accessor<T | undefined>;
-// Parameterized overload (reactive args — caller exposes contentQuery result for preload)
+// Parameterized overload (reactive args — caller exposes contentQuery result
+// for preload)
 export function createContentFetch<TArgs extends readonly unknown[], T>(
   key: string,
   fn: (...args: TArgs) => Promise<T>,

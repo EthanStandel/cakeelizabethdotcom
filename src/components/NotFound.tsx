@@ -15,8 +15,12 @@ import { ModuleTransition } from "~/components/ModuleTransition";
 import { SeoMarkup } from "~/components/seo/SeoMarkup";
 
 const NOT_FOUND_ENTRY_SLUG = "main";
+// Apart from the entry's `code`, which is only what the page shows and an
+// editor may reword.
 const NOT_FOUND_STATUS = 404;
 
+// Fetched here and not with the site-wide content, because most visits never
+// need it.
 const fetchNotFound = (slug: string) => getCollectionItem(NotFoundShape, slug);
 
 const getNotFound = contentQuery(NotFoundShape.name, fetchNotFound);

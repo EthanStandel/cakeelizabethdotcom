@@ -7,15 +7,17 @@ import { nitro } from "nitro/vite";
 import type { Nitro } from "nitro/types";
 import tailwindcss from "@tailwindcss/vite";
 import { solidStart } from "@solidjs/start/config";
-import { REDIRECT_STATUS, redirects } from "./src/lib/redirects";
-import { PAGE_COLLECTION_NAME, getPagePath } from "./src/lib/pagePaths";
-import { themeTokens } from "./scripts/lib/themeTokens";
+import { REDIRECT_STATUS, redirects } from "./src/lib/redirects.ts";
+import { PAGE_COLLECTION_NAME, getPagePath } from "./src/lib/pagePaths.ts";
+import { themeTokens } from "./scripts/lib/themeTokens.ts";
 import {
   PRERENDERED_PAGES_ASSETS,
   toPrerenderedPageFile,
-} from "./src/lib/prerenderedPages";
+} from "./src/lib/prerenderedPages.ts";
 
-// Mounted at `/admin` because Nitro's dev middleware runs before Vite's proxy and leaves alone only the paths another middleware is mounted on, so the mount is what lets `/admin` reach the admin server.
+// Mounted at `/admin` because Nitro's dev middleware runs before Vite's proxy
+// and leaves alone only the paths another middleware is mounted on, so the
+// mount is what lets `/admin` reach the admin server.
 const adminTrailingSlash = (): Plugin => ({
   name: "admin-trailing-slash",
   configureServer(server) {
@@ -32,7 +34,10 @@ const adminTrailingSlash = (): Plugin => ({
 
 const SERVER_ENV_PREFIXES = ["MAIL_", "NO_MAIL", "SITE_URL", "GITHUB_OAUTH_"];
 
-// Vite exposes env files only on import.meta.env, so the server-only variables are copied to process.env; loadEnv already lets the shell's value win. A build fixes SITE_URL into the bundle, so the origin only has to be set where the site is built.
+// Vite exposes env files only on import.meta.env, so the server-only variables
+// are copied to process.env; loadEnv already lets the shell's value win. A
+// build fixes SITE_URL into the bundle, so the origin only has to be set where
+// the site is built.
 const serverEnv = (): Plugin => ({
   name: "server-env",
   config(_config, { mode, command }) {
@@ -56,6 +61,9 @@ const redirectRouteRules = Object.fromEntries(
   ]),
 );
 
+// Left out in development, where the admin has a server of its own. The header
+// is there because an address that robots.txt disallows can still be indexed
+// from a link to it.
 const buildRouteRules = {
   "/admin": { redirect: "/admin/index.html" },
   "/admin/**": { headers: { "X-Robots-Tag": "noindex" } },
@@ -77,7 +85,11 @@ const readPagePaths = () => {
   return new Set((pages?.slugs ?? []).map(getPagePath));
 };
 
-// Kept as server assets rather than public files, because Nitro's static handler matches a file by path alone and would also answer the page's addresses that carry a query, which render on the server. The prerenderer is pointed at the build's public folder because its own preset defaults to `.output/public`, which a preset such as Vercel's never fills.
+// Kept as server assets rather than public files, because Nitro's static
+// handler matches a file by path alone and would also answer the page's
+// addresses that carry a query, which render on the server. The prerenderer is
+// pointed at the build's public folder because its own preset defaults to
+// `.output/public`, which a preset such as Vercel's never fills.
 function prerenderPages(nitro: Nitro) {
   const pagesDir = resolve(nitro.options.buildDir, PRERENDERED_PAGES_ASSETS);
   const pagePaths = readPagePaths();
@@ -111,6 +123,7 @@ const buildNitroConfig = {
 
 export default defineConfig(({ command }) => ({
   server: {
+    // Named because Nitro would otherwise move the dev server to port 3000.
     port: 5173,
     proxy: {
       "/admin": {
@@ -121,6 +134,8 @@ export default defineConfig(({ command }) => ({
     },
   },
   optimizeDeps: {
+    // SolidStart's dev toolbar imports this, and unless it is bundled first it
+    // resolves to a file the browser cannot import.
     include: ["@solidjs/start > @jridgewell/trace-mapping"],
   },
   plugins: [

@@ -37,6 +37,8 @@ export const ControlledActionSheet: Component<ControlledActionSheetProps> = (
 
   const [scrollable, setScrollable] = createSignal(false);
   const sheetAtRest = createMemo(() => props.expanded() && dragOffset() === 0);
+  // Scrolls only once the sheet is at rest, so that scrolling does not
+  // interrupt its opening.
   createEffect(() => {
     if (sheetAtRest()) {
       const timeout = setTimeout(
@@ -99,6 +101,8 @@ export const ControlledActionSheet: Component<ControlledActionSheetProps> = (
       props.onExpandedChange(targetExpanded);
   };
 
+  // Touch and mouse are both wired up, because browsers send no mouse movement
+  // for a finger's drag.
   const onTouchStart = (e: TouchEvent) =>
     dragStart(e.touches[0].clientX, e.touches[0].clientY);
   const onTouchMove = (e: TouchEvent) =>

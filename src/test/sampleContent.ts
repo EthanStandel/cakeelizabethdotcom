@@ -22,6 +22,8 @@ const sampleCategory = (name: string, flavors: string[]) => ({
   flavors: flavors.map((flavor) => ({ name: flavor })),
 });
 
+// Each address differs, because the gallery tells its photos apart by it and
+// derives their heights from it.
 export const sampleGalleryItems = (length: number) =>
   Array.from({ length }, (_, index) => ({
     image: `${SAMPLE_IMAGE}?item=${index}`,
@@ -132,13 +134,15 @@ const sampleManifest = () => ({
   })),
 });
 
-// Parses in a microtask rather than by reading the body as a stream, because `settle` counts requests and would not see a parse still under way.
+// Parses in a microtask rather than by reading the body as a stream, because
+// `settle` counts requests and would not see a parse still under way.
 const jsonResponse = (content: object) =>
   Object.assign(Response.json(content), {
     json: async () => structuredClone(content),
   });
 
-// Answers 404 for content that has no sample, so that a test can never read the site's own content by accident.
+// Answers 404 for content that has no sample, so that a test can never read the
+// site's own content by accident.
 export const respondWithSampleContent = (
   request: RequestInfo | URL,
 ): Response | undefined => {

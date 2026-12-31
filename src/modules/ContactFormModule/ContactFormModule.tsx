@@ -45,7 +45,11 @@ export const ContactFormModule: Component<{ shape: ContactFormModuleType }> = (
   const [touched, setTouched] = createStore<Record<ContactFormKey, boolean>>({
     ...UNTOUCHED,
   });
+  // Kept out of the URL, where a reload or a shared link would thank a visitor
+  // for a request they never made.
   const [status, setStatus] = createSignal<SubmissionStatus>("idle");
+  // The form plays its arrival only when it comes back, because on a page load
+  // its module is already arriving around it.
   const [hasReturned, setHasReturned] = createSignal(false);
   const controls: Partial<Record<ContactFormKey, HTMLElement>> = {};
   let honeypot: HTMLInputElement | undefined;
@@ -101,6 +105,8 @@ export const ContactFormModule: Component<{ shape: ContactFormModuleType }> = (
 
   const submitCmsProp = useCmsFieldProps(() => "submitLabel");
 
+  // Has no `action` on purpose: an address that a form can post to without
+  // script is open to the junk posts that the endpoint refuses.
   const ContactForm = () => (
     <form
       novalidate

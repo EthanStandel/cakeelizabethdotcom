@@ -30,7 +30,10 @@ const renderTag = (tag: HeadTag) =>
     ? `<${tag.tag} data-sm="${tag.id}"${renderAttributes(tag.props)}>${renderChildren(tag)}</${tag.tag}>`
     : `<${tag.tag} data-sm="${tag.id}"${renderAttributes(tag.props)}/>`;
 
-// A Suspense boundary re-renders its subtree on the server until its resources settle, and cleans up each discarded pass; @solidjs/meta's server provider ignores that cleanup, so the head kept every pass's tags. This one drops them, and keeps one title as the library does.
+// A Suspense boundary re-renders its subtree on the server until its resources
+// settle, and cleans up each discarded pass; @solidjs/meta's server provider
+// ignores that cleanup, so the head kept every pass's tags. This one drops
+// them, and keeps one title as the library does.
 function createServerHead(): MetaContextType {
   const tags: HeadTag[] = [];
   useAssets(() => ssr(tags.map(renderTag).join("")) as unknown as JSX.Element);
@@ -56,7 +59,9 @@ const ServerHeadProvider: ParentComponent = (props) => (
   </MetaContext.Provider>
 );
 
-// The server provider sits one component deep, as MetaProvider does in the browser, because every component advances Solid's hydration key and the two trees must match.
+// The server provider sits one component deep, as MetaProvider does in the
+// browser, because every component advances Solid's hydration key and the two
+// trees must match.
 export const HeadProvider: ParentComponent = (props) =>
   isServer ? (
     <ServerHeadProvider>{props.children}</ServerHeadProvider>

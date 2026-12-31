@@ -4,6 +4,8 @@ import { GridModuleType } from "~/models/modules/GridModule.shape";
 import { ModuleRegistry } from "../ModuleRegistry";
 import { ContentFor } from "~/components/ContentFor";
 
+// Hides itself in CSS, because only its markup shows whether both of its
+// modules turned out empty.
 export const GridModule: Component<{ shape: GridModuleType }> = (props) => (
   <section class="page-container group/grid-container not-has-[>*>*]:hidden mt-module-dsk-gap @max-dsk:mt-module-mbl-gap">
     <div

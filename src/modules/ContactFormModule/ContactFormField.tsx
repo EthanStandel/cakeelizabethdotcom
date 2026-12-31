@@ -51,6 +51,8 @@ const ContactFormFieldBody: Component<ContactFormFieldProps> = (props) => {
   const describedBy = () =>
     props.error ? errorId : props.content?.hint ? hintId : undefined;
 
+  // The text is 16px at every width, because iOS Safari zooms the page when a
+  // smaller input takes focus.
   const controlProps = () => ({
     id: controlId,
     name: props.name,

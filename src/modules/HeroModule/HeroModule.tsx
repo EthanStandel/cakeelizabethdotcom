@@ -8,6 +8,9 @@ import { CtaList } from "~/components/CtaList";
 
 export const HeroModule: Component<{ shape: HeroModuleType }> = (props) => {
   const isCentered = () => props.shape?.alignment === "center";
+  // A photo already bounds the banner, so it gets no rule. The section is
+  // marked with the answer for <main>, which decides what space follows a hero
+  // that ends a page.
   const hasRuleAbove = () =>
     props.shape?.ruleAbove && !props.shape?.backgroundImage;
 

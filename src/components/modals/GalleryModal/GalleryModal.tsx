@@ -42,6 +42,8 @@ import { GalleryModalDesktop } from "./GalleryModalDesktop";
 import { GalleryModalMobile, type FilmstripSlot } from "./GalleryModalMobile";
 
 export const GalleryModal: Component<{ imageUrl: string }> = (props) => {
+  // Runs ahead of the address during a swipe, which changes the address only
+  // once the photo has settled.
   const [localImageUrl, setLocalImageUrl] = createSignal(props.imageUrl);
 
   const [transitioned, handleClose] =
@@ -144,6 +146,8 @@ export const GalleryModal: Component<{ imageUrl: string }> = (props) => {
   const [swipeX, setSwipeX] = createSignal(0);
   const [swipeAnimate, setSwipeAnimate] = createSignal(false);
 
+  // Tells the effect on `imageUrl` which way to slide, since the address says
+  // only which photo to show.
   let navDirectionPending: "prev" | "next" | null = null;
   let isNavigating = false;
   let navTimer: ReturnType<typeof setTimeout> | null = null;
@@ -314,7 +318,8 @@ export const GalleryModal: Component<{ imageUrl: string }> = (props) => {
     if (!dragAxisLock.hasMoved) setSlotExpanded(url)(false);
   };
 
-  // defer:true skips the initial run so the first image uses the view transition only.
+  // defer:true skips the initial run so the first image uses the view
+  // transition only.
   createEffect(
     on(
       () => props.imageUrl,

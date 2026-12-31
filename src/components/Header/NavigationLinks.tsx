@@ -19,6 +19,8 @@ export const NavigationLinks: Component<{
 }> = (props) => {
   const [navigation] = useSiteWide("navigation");
   const location = useLocation();
+  // The query is left out, so that a link stays current while the gallery modal
+  // is open over its page.
   const isCurrentPage = (url: string) =>
     withoutTrailingSlash(location.pathname) === withoutTrailingSlash(url);
 

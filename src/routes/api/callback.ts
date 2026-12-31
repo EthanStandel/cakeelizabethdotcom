@@ -47,6 +47,7 @@ const exchangeCode = async (request: Request, code: string) => {
 
 export const GET = async ({ request }: APIEvent) => {
   const params = new URL(request.url).searchParams;
+  // Stops another page from logging an editor in with someone else's code.
   const state = params.get("state");
   if (!state || state !== readCookie(request, OAUTH_STATE_COOKIE)) {
     return fail("Login state did not match; try again");

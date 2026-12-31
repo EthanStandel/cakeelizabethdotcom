@@ -13,7 +13,8 @@ const isInWindow = (element: HTMLElement) => {
   );
 };
 
-// A Back or Forward navigation arrives as a history delta, after the browser has already moved the address.
+// A Back or Forward navigation arrives as a history delta, after the browser
+// has already moved the address.
 const destinationPathname = (to: string | number) =>
   typeof to === "number"
     ? window.location.pathname
@@ -33,9 +34,13 @@ export const createModuleTransition = () => {
     onCleanup(() => moduleIndices.delete(element));
   };
 
+  // Read from the elements and not timed, so that a visitor with reduced
+  // motion, who gets no transitions, is not kept waiting.
   const runningTransitions = () =>
     [...moduleIndices.keys()].flatMap((element) => element.getAnimations());
 
+  // Only the modules in the window take turns, because a visitor should not
+  // wait a step for each one they cannot see.
   const leaveInTurn = async () => {
     const indicesInWindow = [...moduleIndices]
       .filter(([element]) => isInWindow(element))
@@ -50,6 +55,9 @@ export const createModuleTransition = () => {
     );
   };
 
+  // Back and Forward are not held. Holding one means sending the browser back
+  // and repeating the step, which loses the scroll position it would have
+  // restored.
   const leaveAtOnce = () => {
     heldNavigation = undefined;
     setLeaveOrders(new Map());
@@ -72,6 +80,8 @@ export const createModuleTransition = () => {
     });
   });
 
+  // Arriving is a change of state and not a `@starting-style`, because a
+  // wrapper is reused for the module in the same place on the next page.
   createEffect(
     on(
       isRouting,

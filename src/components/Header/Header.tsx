@@ -11,6 +11,8 @@ import { HeaderBackground } from "./HeaderBackground";
 import { MenuToggleButton } from "./MenuToggleButton";
 import { NavigationLinks } from "./NavigationLinks";
 
+// The menu is part of the header and not a <dialog>, which would make the
+// header inert as well and need a second copy of it drawn on top.
 export const Header: Component<{
   isMenuOpen: boolean;
   onMenuOpenChange: (isMenuOpen: boolean) => void;
@@ -27,6 +29,8 @@ export const Header: Component<{
     props.onMenuOpenChange(!props.isMenuOpen);
   };
 
+  // An open menu makes the page inert, and at desktop width there is no button
+  // left to close it.
   createEffect(() => {
     if (!isMobileView()) closeMenu();
   });

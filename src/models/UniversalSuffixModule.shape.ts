@@ -18,6 +18,9 @@ export const UniversalSuffixModuleShape = defineCollection({
       types: ModuleRegistryShape,
       required: false,
     }),
+    // Listed here and not flagged on each page, so that the exceptions are read
+    // in one place. Picked and not typed, because a misspelled slug would
+    // silently exclude nothing.
     excludedSlugs: fields.relation({
       label: "Excluded Pages",
       collection: PageShape.name,

@@ -39,7 +39,9 @@ const applyTitleTemplate = (template: string | undefined, title: string) =>
     ? fillTokens(template, { [TITLE_TOKEN]: title })
     : title;
 
-// Read through `.latest`, which waits for the card on the server but not in the browser, so opening a modal does not hold the navigation's transition, and with it the modal's view transition, on this fetch.
+// Read through `.latest`, which waits for the card on the server but not in the
+// browser, so opening a modal does not hold the navigation's transition, and
+// with it the modal's view transition, on this fetch.
 function createGalleryModalCard() {
   const { modal } = createQueryParamRouting.modal.href();
   return createAsync(async (): Promise<SocialCard | undefined> => {
@@ -97,7 +99,13 @@ const BusinessStructuredData: Component = () => {
   );
 };
 
-// Without a path the markup belongs to no address, as on the not-found view, so it carries no canonical, description or og:url; the structured data goes on the home page's path alone.
+// Render it inside a <Show> on its content. The head is written outside every
+// Suspense, where a tag that reads content that failed to load would throw and
+// leave the response open. Each condition is keyed, so that a tag being removed
+// keeps the value it had instead of reading one that is gone. Without a path
+// the markup belongs to no address, as on the not-found view, so it carries no
+// canonical, description or og:url; the structured data goes on the home page's
+// path alone.
 export const SeoMarkup: Component<{
   title?: string;
   seo?: PageSeo;

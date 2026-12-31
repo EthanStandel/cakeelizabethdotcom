@@ -29,6 +29,8 @@ const ContactFormSentPanelBody: Component<ContactFormSentPanelProps> = (
     email: props.email.trim(),
   });
 
+  // Takes the focus that the form held, which also makes screen readers
+  // announce the panel.
   onMount(() => heading?.focus());
 
   return (

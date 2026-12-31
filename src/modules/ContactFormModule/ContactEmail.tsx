@@ -2,10 +2,14 @@
 import { Component, For, JSX, Show } from "solid-js";
 import type { ContactFormValues } from "./contactFormValidation";
 
+// Written out because an email needs a full address, so a logo chosen in the
+// CMS under another name does not reach it.
 const LOGO_URL = "https://cakeelizabeth.com/images/logo.svg";
+// The wording is not in the CMS because only the studio reads the email.
 const SITE_NAME = "Cake Elizabeth";
 const HEADING = "A new contact is trying to reach out!";
 
+// Copies of the colors in app.css, because a mail app loads no stylesheet.
 const PRIMARY = "#65ffce";
 const INK = "#181614";
 const MUTED = "#444444";
@@ -31,6 +35,8 @@ const PAD_CLASS = "ce-pad";
 const LABEL_CLASS = "ce-lbl";
 const VALUE_CLASS = "ce-val";
 
+// Only what an inline style cannot say. An app that drops this block shows the
+// wide layout at every width.
 const HEAD_STYLES = `
 a{color:${INK}}
 @media (max-width:${NARROW_MAX_WIDTH_PX}px){.${PAD_CLASS}{padding-left:24px!important;padding-right:24px!important}.${LABEL_CLASS}{display:block!important;width:auto!important;padding-bottom:2px!important;border-bottom:0!important}.${VALUE_CLASS}{display:block!important;width:auto!important;padding-top:0!important}}
@@ -79,6 +85,8 @@ const wordmarkType: JSX.CSSProperties = {
 
 const FULL_WIDTH = "100%";
 
+// Outlook on Windows lays out neither flex nor grid, and reads a width from the
+// attribute alone.
 const presentationTable = (width?: string | number) =>
   ({
     role: "presentation",
@@ -88,7 +96,8 @@ const presentationTable = (width?: string | number) =>
     width,
   }) as const;
 
-// The rule of the form lets only a US number through, so the country code is all that can be missing.
+// The rule of the form lets only a US number through, so the country code is
+// all that can be missing.
 const internationalNumber = (phone: string) => {
   const digits = phone.replace(/\D/g, "");
   return digits.length === US_PHONE_DIGIT_COUNT

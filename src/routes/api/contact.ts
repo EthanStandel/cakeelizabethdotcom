@@ -11,6 +11,9 @@ const JSON_CONTENT_TYPE = "application/json";
 const UNSUPPORTED_MEDIA_TYPE = 415;
 const BAD_REQUEST = 400;
 
+// JSON only, which is also why this is not a server function: those accept what
+// a browser's form posts, which is how junk arrives. A page on another site
+// cannot send JSON without a preflight request, which nothing here answers.
 const isJsonRequest = (request: Request) =>
   request.headers.get("Content-Type")?.split(";")[0].trim().toLowerCase() ===
   JSON_CONTENT_TYPE;

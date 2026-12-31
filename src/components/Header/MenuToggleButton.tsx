@@ -4,6 +4,9 @@ import { cx } from "cva";
 import { useCmsFieldProps } from "~/lib/cms/CmsPathContext";
 import { navigationSource, useSiteWide } from "~/primitives/SiteWideContext";
 
+// How far the outer lines travel is meant to be in pixels, because inside an
+// SVG a length is in the drawing's own units and one in rem follows the root
+// font size instead.
 const lineClass =
   "origin-center transition-[translate,rotate,opacity] duration-(--menu-transition-duration) [transform-box:fill-box]";
 

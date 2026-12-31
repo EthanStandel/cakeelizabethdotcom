@@ -16,6 +16,8 @@ export const FlavorMenuModule: Component<{ shape: FlavorMenuModuleType }> = (
   const flavorData = createContentFetch(FlavorCategoriesShape.name, () =>
     getCollectionItem(FlavorCategoriesShape, "main"),
   );
+  // Known before anything is drawn, so that the server never sends the heading
+  // of an empty menu.
   const hasFlavors = createMemo(() =>
     flavorData()?.categories?.some((category) => category.flavors?.length),
   );

@@ -23,7 +23,8 @@ const findTransitionSourceImage = (
   );
 };
 
-// Calls fn() immediately if the View Transition API is unavailable; returns the transition handle otherwise.
+// Calls fn() immediately if the View Transition API is unavailable; returns the
+// transition handle otherwise.
 export const withViewTransition = (
   fn: () => void,
   types?: string[],

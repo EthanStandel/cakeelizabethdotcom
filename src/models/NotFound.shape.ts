@@ -3,6 +3,8 @@ import { defineCollection, fields } from "~/lib/cms/define";
 import { LinkShape } from "./components/Link.shape";
 import z from "zod";
 
+// Reserved so that the admin can preview the not-found entry, where a page
+// titled "404" would otherwise be shown.
 export const NOT_FOUND_PAGE_SLUG = "404";
 export const NOT_FOUND_PATH = `/${NOT_FOUND_PAGE_SLUG}`;
 

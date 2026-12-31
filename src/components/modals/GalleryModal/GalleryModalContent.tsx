@@ -17,6 +17,8 @@ interface GalleryModalContentProps {
   item: Accessor<GalleryItem | null>;
 }
 
+// Read as UTC, because a date without a time would otherwise show as the day
+// before in Maine.
 const formatGalleryDate = (date: string): string =>
   new Date(date).toLocaleDateString("en-US", {
     year: "numeric",

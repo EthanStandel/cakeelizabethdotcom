@@ -12,6 +12,8 @@ import { HeadProvider } from "./components/seo/HeadProvider";
 
 const FAILED_RENDER_STATUS = 500;
 
+// Draws nothing, because every word on the site comes from the content that
+// failed to load.
 function renderFailure(error: unknown) {
   console.error(error);
   return <HttpStatusCode code={FAILED_RENDER_STATUS} />;

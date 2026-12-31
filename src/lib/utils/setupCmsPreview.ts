@@ -1,6 +1,8 @@
 // Makes the site behave as a preview inside the admin: clicks open fields, and navigation is reported back
 import { dispatch, type CmsMessageMap } from "~/lib/cms/messages";
 
+// Sent to the top window, because Decap puts the preview in a frame of its own
+// and `parent` is only that frame.
 const dispatchToParent = <T extends keyof CmsMessageMap>(
   type: T,
   payload: CmsMessageMap[T]

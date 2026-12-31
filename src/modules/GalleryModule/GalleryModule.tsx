@@ -59,8 +59,11 @@ export const GalleryModule: Component<{ shape: GalleryModuleType }> = (
   const shownCount = createMemo(() =>
     Math.max(BATCH_SIZE, galleryShownCount() ?? BATCH_SIZE),
   );
+  // Clears the count, so that each filter starts from its first batch.
   const getFilterHref = (tag: string | null) =>
     getGalleryFilterTagHref(tag, getGalleryShownCountHref(null));
+  // The modal reads the filter from the URL to know which photos to step
+  // through, so a gallery with a preset tag passes that tag along.
   const getItemHref = (imageUrl: string) => {
     const modalHref = getModalHref({ type: "gallery", payload: { imageUrl } });
     const tag = presetTag();
@@ -68,6 +71,9 @@ export const GalleryModule: Component<{ shape: GalleryModuleType }> = (
   };
 
   const allItems = createMemo(() => galleryData()?.items ?? []);
+  // Counts by the preset tag alone. A visitor's filter that matches nothing
+  // must not hide the gallery, because the filters that lead back out would go
+  // with it.
   const hasItems = createMemo(
     () => getItemsWithTag(presetTag(), allItems()).length > 0,
   );
@@ -75,6 +81,8 @@ export const GalleryModule: Component<{ shape: GalleryModuleType }> = (
     () => getItemsWithTag(activeTag(), allItems()).length > shownCount(),
   );
   const allTags = createMemo(() => galleryTagsData()?.tags ?? []);
+  // Each photo keeps its place in the file, because click-to-edit paths refer
+  // to that and not to the order shown.
   const dateSortedItems = createMemo(() =>
     allItems()
       .map((item, originalIndex) => ({ ...item, originalIndex }))
@@ -183,6 +191,9 @@ export const GalleryModule: Component<{ shape: GalleryModuleType }> = (
                                       "aspect-ratio": seededAspectRatio(
                                         item().image ?? "",
                                       ),
+                                      // An entering photo grows by its own
+                                      // height, and one with a name would be
+                                      // drawn as a finished snapshot instead.
                                       "view-transition-name":
                                         isEntering() || isModalTransitioning()
                                           ? "none"

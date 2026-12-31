@@ -1,3 +1,4 @@
+// Imported first because the registry and the grid import each other, and the other order reads the grid before it is defined.
 import "../ModuleRegistry";
 import { expect, test } from "vitest";
 import { render, testScreenshot } from "~/test/utils";

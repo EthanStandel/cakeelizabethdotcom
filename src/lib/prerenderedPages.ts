@@ -1,5 +1,7 @@
 // Names the prerendered files, shared by the build that writes them and the middleware that serves them
-import { HOME_PAGE_PATH } from "./pagePaths";
+// With its extension because the Vite config imports this file, and Node, which
+// Vite will load its config with, does not guess extensions.
+import { HOME_PAGE_PATH } from "./pagePaths.ts";
 
 export const PRERENDERED_PAGES_ASSETS = "prerendered-pages";
 export const PRERENDER_HEADER = "x-nitro-prerender";

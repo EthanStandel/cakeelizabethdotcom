@@ -10,6 +10,7 @@
     "allowJs": true,
     "strict": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "skipLibCheck": true,
     "incremental": true,
     "tsBuildInfoFile": "node_modules/.cache/site.tsbuildinfo",

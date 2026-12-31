@@ -5,7 +5,10 @@ import { ModuleRegistryShape } from "./ModuleRegistry.shape";
 import z from "zod";
 
 export { HOME_PAGE_SLUG, HOME_PAGE_PATH, getPagePath } from "~/lib/pagePaths";
+// A search result shows about 60 characters of a title, and the title template
+// adds 17 of them, " | Cake Elizabeth".
 export const SEARCH_TITLE_MAX_LENGTH = 43;
+// About as much of a description as a search result shows.
 export const DESCRIPTION_MAX_LENGTH = 160;
 
 export const PageShape = defineCollection({

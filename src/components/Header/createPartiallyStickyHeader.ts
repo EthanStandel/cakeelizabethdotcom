@@ -12,8 +12,11 @@ import {
 const SETTLE_DELAY_MS = 500;
 const REVEAL_THRESHOLD = 0.5;
 
-// The anchor is the document offset the header rests at. It stays 0 on the
-// server and until mount, which leaves the header at the top of the page.
+// The browser positions the header, so it never trails the scroll by a frame:
+// it is sticky inside a track that ends one header-height below the anchor, and
+// the scroll handler moves that anchor only while the move changes nothing on
+// screen. The anchor is the document offset the header rests at. It stays 0 on
+// the server and until mount, which leaves the header at the top of the page.
 export const createPartiallyStickyHeader = (
   isPartiallySticky: Accessor<boolean>,
 ) => {

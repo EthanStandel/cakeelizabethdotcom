@@ -12,6 +12,8 @@ const redirectAll = (sourcesByTarget: Record<string, string[]>): Redirect[] =>
     sources.map((from) => ({ from, to })),
   );
 
+// The old addresses left to answer 404, and why, are in
+// scripts/data/redirects/README.md.
 export const redirects: Redirect[] = redirectAll({
   "/": ["/home", "/index.html"],
   "/about": [
@@ -114,6 +116,7 @@ export const redirects: Redirect[] = redirectAll({
     "/Our_Products.html",
   ],
   "/favicon.ico": ["/favicon.png"],
+  // The admin's page itself, because `/admin` would redirect a second time.
   "/admin/index.html": ["/preview"],
 });
 

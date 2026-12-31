@@ -11,16 +11,16 @@ Two Vite servers run in parallel during development:
 | SolidStart | `vite.config.ts`       | 5173 | Main app + proxy   |
 | Admin      | `vite.config.admin.ts` | 5174 | Decap CMS with HMR |
 
-`npm run dev` starts all four processes via `concurrently`:
+`npm run dev` first writes the development `config.yml` (`predev`), then starts four processes via `concurrently`:
 
 ```
-vite dev                                             # SolidStart on :5173
-vite dev --config vite.config.admin.ts               # Admin on :5174
-decap-server                                         # Local Git backend, third party tool; output ignored
-npm run dev:cms                                      # Type-checks scripts/, generates config.yml + watches content for .md changes
+vite dev               # SolidStart on :5173
+npm run dev:admin      # Admin on :5174
+decap-server           # Writes the admin's saves to the working tree; third-party tool, output hidden
+npm run dev:cms        # Type-checks scripts/, generates the CMS's files, then watches the content folders
 ```
 
-The SolidStart server proxies all `/admin` requests to port 5174 (HTTP + WebSocket). HMR is configured with `clientPort: 5173` so the browser opens its WebSocket back through the proxy rather than directly to 5174. A `301` redirect in `vite.config.ts` handles bare `/admin` → `/admin/` to avoid Vite's "public base URL" message.
+The SolidStart server proxies all `/admin` requests to port 5174 (HTTP + WebSocket). HMR is configured with `clientPort: 5173` so the browser opens its WebSocket back through the proxy rather than directly to 5174. A middleware in `vite.config.ts` redirects bare `/admin` to `/admin/` (301), which avoids Vite's "public base URL" message. Its mount on `/admin` is also what makes Nitro's dev middleware leave these addresses to the proxy.
 
 ## Build
 
@@ -33,25 +33,27 @@ Two independent Vite configs exist side by side:
 
 The admin build resolves the `~` alias to `src/` so it can import shared model definitions directly from `src/models/`.
 
-`npm run build:admin` builds the admin bundle. `prebuild` runs it automatically (after `generate:cms` and before `validate:content`).
+`npm run build:admin` builds the admin bundle. `prebuild` runs it after `generate:cms` and before `validate:content`, so that the bundle is in `public/` when the site's build copies that folder.
 
 ## CMS Config Generation
 
-`public/admin/config.yml` is **gitignored** and generated at startup from the collection registry. It is never hand-edited.
+`public/admin/config.yml` is **gitignored** and generated from the collection registry before the dev server starts and before a build. It is never hand-edited.
 
 | Script             | Backend                                          | When                           |
 | ------------------ | ------------------------------------------------ | ------------------------------ |
 | `generate:cms:dev` | `local_backend: true` + `test-repo`              | `predev`, watched by `dev:cms` |
 | `generate:cms`     | GitHub (`CMS_GITHUB_REPO` / `CMS_GITHUB_BRANCH`) | `prebuild`                     |
 
-Required env vars for production builds (set in `.env`):
+A production config names the repository and branch that the admin commits to. The committed `.env.local` sets both, and wins over `.env`:
 
 ```
 CMS_GITHUB_REPO=owner/repo
 CMS_GITHUB_BRANCH=main
 ```
 
-`dev:cms` generates `config.yml` at startup, then watches content folders for `.md` file changes (via Node's `fs.watch`) to regenerate the per-entry JSON files and `cms-manifest.json`. TypeScript model changes require restarting the process. The admin Vite server detects the `config.yml` write (via the `reloadOnConfigYml` plugin) and sends a full-reload.
+Editors of a built admin sign in with GitHub through the site's own `/api/auth` and `/api/callback` routes. `admin.tsx` sets the backend's `base_url` to the origin the admin was opened on, because one build is served from several domains.
+
+`dev:cms` runs the generator once, then again whenever a `.md` file in a content folder changes (via Node's `fs.watch`). Each run writes `config.yml`, `cms-manifest.json` and one JSON file per entry. `config.yml` is included because select fields with `refOptions` take their options from the content. TypeScript model changes require restarting the process. The admin Vite server sees `config.yml` being written (the `reloadOnConfigYml` plugin) and sends a full reload.
 
 ## Collection Models as Single Source of Truth
 
@@ -61,11 +63,11 @@ Collections are defined once in `src/models/` using `defineCollection` and `fiel
 2. **Content validation** — `npm run validate:content` (runs at prebuild) parses each `.md` file through the Zod schema and exits non-zero on any mismatch.
 3. **Typed content fetcher** — `getCollection` / `getCollectionItem` in `src/lib/content.ts` parse content through the same schema and return typed results.
 
-All collection fields are wrapped in `.optional()` at the `defineCollection` level. This means partially-written entries and CMS preview data with missing fields will not blow up the client — callers are expected to handle `undefined` values.
+`defineCollection` makes every field at the root of a collection optional, and a missing list at the root becomes `[]`. An entry with missing root fields therefore still parses, and callers are expected to handle `undefined`. Fields inside an object or a list keep the `required` they were defined with.
 
 ## Preview Browser Navbar
 
-The preview pane is no longer a bare iframe — it has a full browser-like nav-bar rendered by `IframePreview`, `BrowserNavBar`, and `PreviewFrame`.
+The preview pane is a small browser with a toolbar of its own, rendered by `IframePreview`, `BrowserNavBar`, and `PreviewFrame`.
 
 ### `BrowserNavBar` (`admin/components/BrowserNavBar.tsx`)
 
@@ -74,16 +76,16 @@ A React toolbar row rendered above the iframe. Controls:
 | Button    | Action                                                                                        |
 | --------- | --------------------------------------------------------------------------------------------- |
 | ◀ / ▶     | Back / Forward through preview navigation history                                             |
-| 🏠         | Navigate to the collection entry's default `previewPath`                                      |
+| 🏠 | Navigate to the entry's `previewPath`, or to `/` when its collection has none |
 | 🔄         | Reload the iframe                                                                             |
 | URL input | Editable address bar; press Enter to navigate                                                 |
 | 🖥 / 📱 / 📐 | Cycle viewport scale: **desktop** (1920 px), **mobile** (375 px), **native** (fill container) |
 
-The current URL and viewport scale are persisted to `localStorage` so they survive Decap navigation (keyed via `localStorageKeys`).
+The current URL and viewport scale are persisted to `localStorage` under the keys in `localStorageKeys.ts`. The scale always survives Decap's navigation. The URL is kept only when [`previewPath`](#previewpath) is `null` or during a [cross-collection transition](#cross-collection-field-focus-field-document-transition); otherwise opening an entry resets it.
 
 ### `PreviewFrame` (`admin/components/PreviewFrame.tsx`)
 
-Wraps the `<iframe>` and adds canvas pixel rulers along the top and left edges. Exposed via `useImperativeHandle` as `PreviewFrameHandle` with methods `back()`, `forward()`, `reload()`, and `navigateTo(src)`.
+Wraps the `<iframe>` and adds canvas pixel rulers along the top and left edges. It exposes a `PreviewFrameHandle` via `useImperativeHandle`, of which `IframePreview` uses `reload()`. Back and forward go through the navigation history below instead.
 
 The rulers (`admin/components/Rulers.tsx`) are HiDPI canvas elements that draw tick marks and numeric labels scaled to the iframe's effective pixel dimensions. At native scale both rulers show physical CSS pixels; at desktop/mobile they show the simulated viewport width/height.
 
@@ -93,7 +95,7 @@ The rulers (`admin/components/Rulers.tsx`) are HiDPI canvas elements that draw t
 
 ### Route-change tracking
 
-`setupCmsPreview` (`src/lib/utils/setupCmsPreview.ts`) monkey-patches `history.pushState` and `history.replaceState` and listens to `popstate`. Each navigation in the SolidStart iframe sends a `cms-route-change` message (`{ path, source: "push" | "replace" | "pop" }`) to the admin window. `IframePreview` listens via `useMessageHandler` and updates the URL bar and navigation history stack accordingly — so the navbar always reflects where the user has navigated, even for in-app SolidJS router transitions.
+`setupCmsPreview` (`src/lib/utils/setupCmsPreview.ts`) monkey-patches `history.pushState` and `history.replaceState` and listens to `popstate`. Each navigation in the SolidStart iframe sends a `cms-route-change` message with the payload `{ path, source: "push" | "replace" | "pop" }` to the admin window. `IframePreview` listens via `useMessageHandler` and updates the URL bar, and for `push` and `replace` the navigation history stack too, so the navbar always reflects where the user has navigated, even for in-app SolidJS router transitions.
 
 ## Preview Templates
 
@@ -103,25 +105,32 @@ All collections get an iframe-based preview template registered automatically:
 collectionRegistry.forEach((collection) => {
   CMS.registerPreviewTemplate(
     collection.name,
-    buildIframePreviewComponent({ previewPath: collection.previewPath })
+    buildIframePreviewComponent({
+      collection: collection.name,
+      previewPath: collection.previewPath,
+    }),
   );
 });
 ```
 
-`buildIframePreviewComponent` is a factory rather than a single component because Decap CMS preview templates receive only `entry` and CMS-provided props — there is no way to pass custom props at registration time.
+`buildIframePreviewComponent` is a factory rather than a single component because Decap CMS preview templates receive only `entry` and CMS-provided props — there is no way to pass custom props at registration time. The preview stays empty for a new entry that has no slug yet.
 
 ### `previewPath`
 
-Each collection definition carries a `previewPath: (slug: string) => string` function that maps a slug to the URL the iframe should load. It defaults to `(slug) => \`/${slug}\`` in `defineCollection`. Override it for collections whose entries live at a different path:
+Every collection must set `previewPath`. It is one of two things:
 
-```ts
-export const blogCollection = defineCollection({
-  name: 'blog',
-  // ...
-  previewPath: (slug) => `/blog/${slug}`,
-  fields: { ... },
-});
-```
+- **A function from a slug to an address**, for entries that have a page of their own. Opening an entry loads that address:
+
+  ```ts
+  export const BlogShape = defineCollection({
+    name: "blog",
+    // ...
+    previewPath: (slug) => `/blog/${slug}`,
+    fields: { ... },
+  });
+  ```
+
+- **`null`**, for content that appears on many pages, such as the navigation or the tags. The preview stays on the address it last showed.
 
 ### Iframe sizing
 
@@ -129,20 +138,25 @@ export const blogCollection = defineCollection({
 
 ## Live Preview
 
-When an editor changes a field, Decap re-renders the preview component with a new `entry` prop. The component responds via a `useEffect` that:
+When an editor changes a field, Decap re-renders the preview component with a new `entry` prop. A `useEffect` in `PreviewFrame` responds:
 
-1. Calls `entry.get("data").toJS()` to extract the raw field map from Decap's Immutable.js record.
-2. Posts a `CmsPreviewMessage` (`{ type, slug, data }`) to the iframe's `contentWindow`.
-3. Re-registers a `load` listener each effect run so newly navigated iframes also receive the initial data.
+1. It calls `entry.get("data").toJS()` to extract the raw field map from Decap's Immutable.js record.
+2. It dispatches a `cms-preview-update` message with the payload `{ collection, slug, data }` to the iframe's `contentWindow`.
+3. It registers the same dispatch as a `load` listener, so that a page loaded into the iframe later also receives the draft.
 
-Inside the SolidStart iframe, `createCmsLiveContent` (`src/primitives/createCmsLiveContent.ts`) listens for these messages, validates `data` through the collection's Zod schema, and returns a reactive signal. Routes compose it with `??` over the async-fetched content:
+Inside the SolidStart iframe, `createCmsLiveContent` (`src/primitives/createCmsLiveContent.ts`) listens for these messages. It ignores any that are not for its own collection **and** slug, because every single-entry collection calls its entry `main`. It then validates `data` through the collection's Zod schema and drops a draft that does not parse, so the preview keeps showing the last one that did.
+
+Components don't call it directly. `createCmsContent` (`src/primitives/createContentFetch.ts`) combines it with the fetched entry in one reconciled store:
 
 ```ts
-const liveContent = createCmsLiveContent(pagesCollection, () => params.slug);
-const content = () => liveContent() ?? page();
+const content = createCmsContent(PageShape, fetchPage, () => props.slug);
 ```
 
-Live content takes priority over the fetched manifest so unsaved edits are visible immediately without a file write.
+Live content takes priority over the fetched entry, so unsaved edits are visible immediately without a file write. Content read with `createContentFetch` instead (the gallery's photos, the tags and the flavor categories) does not follow the draft. The preview shows an edit to it only once the saved entry is served: after the watcher has regenerated it in development, or after the next deploy on a built site.
+
+### Messages
+
+Every message is an object `{ type, payload }`. `CmsMessageMap` in `src/lib/cms/messages.ts` defines the types and their payloads, and both sides send with `dispatch` and listen with `createMessageHandler`. `dispatch` posts to its own origin only, so the admin and the site must share one.
 
 ## Click-to-Edit Field Focus
 
@@ -153,18 +167,18 @@ When the user clicks a `[data-cms-field]` element in the SolidStart preview ifra
 Decap renders preview templates inside a `react-frame-component` `<Frame>`, creating three levels:
 
 ```
-admin window  (admin.tsx listener, Decap editor DOM)
-  └── Decap preview iframe  (IframePreview React component)
+admin window  (all admin JavaScript, Decap editor DOM)
+  └── Decap preview iframe  (what IframePreview renders)
         └── SolidStart iframe  (our app, data-cms-field elements)
 ```
 
-`postMessage` from the SolidStart iframe must target `window.top` to skip the middle frame and reach the admin window directly. `window.parent` only reaches the Decap preview iframe.
+`postMessage` from the SolidStart iframe must target `window.top` to skip the middle frame and reach the admin window directly. `window.parent` only reaches the Decap preview iframe, where nothing listens: React draws `IframePreview` into that frame through a portal, but its code runs in the admin window.
 
 ### Message flow
 
 1. User clicks `[data-cms-field]` in the SolidStart iframe.
-2. `setupCmsPreview` (`src/lib/utils/setupCmsPreview.ts`) calls `window.top.postMessage({ type: "cms-field-focus", fieldPath }, "*")`. `fieldPath` is a dot-separated path built from `CmsPathContext` + the clicked element's property name (e.g., `modules.0.content`).
-3. The `message` listener in `admin.tsx` receives it and calls `navigateToField(fieldPath)`.
+2. `setupCmsPreview` (`src/lib/utils/setupCmsPreview.ts`) dispatches `cms-field-focus` to `window.top` with the payload `{ fieldPath, collection, slug }`, read from the element's `data-cms-field`, `data-cms-collection` and `data-cms-slug` attributes. `fieldPath` is a dot-separated path built from the CMS context (`src/lib/cms/CmsPathContext.tsx`) and the element's property name (e.g., `modules.0.content`).
+3. The `message` listener in `navigateToField.ts` receives it. If that entry is open, it calls `navigateToField(fieldPath)`; if not, it [opens the entry first](#cross-collection-field-focus-field-document-transition).
 
 ### `navigateToField`
 
@@ -175,36 +189,37 @@ keys = fieldPath.split(".")
 searchSpace = document.documentElement
 
 for each key:
-  if numeric → find the nth list item container inside searchSpace
-               auto-expand the item if collapsed, then set searchSpace to it
-  if string  → find label whose textContent includes "[key]" inside searchSpace
+  if numeric → take the nth item of the list control in searchSpace
+               expand the item if collapsed, then set searchSpace to it
+  if string  → find the label whose textContent includes "[key]" inside searchSpace
     if last segment → scrollIntoView + focus (4-step focusable search)
-    if not last     → set searchSpace to the field's container element and continue
+    if not last     → take the control the label is for (label[for] → getElementById)
+                      expand it if it is a collapsed object, then set searchSpace to it
 ```
 
-Labels are generated with a `[key]` suffix (e.g., `"Content [content]"`) by `defineCollection` and `fields.object`/`fields.list`, making them unambiguous when nested. Numeric segments handle list items by finding the nth child of the list container.
+The walk stops without an error as soon as a segment is not found. A path that ends in a number opens the list item but focuses nothing.
 
-**Collapsed list item auto-expansion**: before descending into a numeric list item, `navigateToField` checks whether the item is collapsed (`isItemCollapsed`) and clicks its toggle button if so, then waits 300 ms for Decap's animation to settle. This is necessary because collapsed items don't render their child fields in the DOM.
+Labels are generated with a `[key]` suffix (e.g., `"Content [content]"`) by `defineCollection` and by the `fields` builders that nest other fields (`object`, `list` and `union`). The suffix is the only thing a field can be found by.
 
-**List container resolution**: the numeric-segment heuristic ascends from the first visible label until it finds a parent where multiple siblings share the same first-label text — that is the true list-items container. A 2-level fallback handles single-item lists where the heuristic finds no siblings.
+**List items**: a list control is its top bar followed by a wrapper that holds one element per item. The wrapper also holds two helper elements of the drag-and-drop library, which are its only children without a button, so `getListItems` keeps the children that have one.
 
-The 4-step focusable search at the leaf: `label[for] → getElementById` → `label.querySelector("input, textarea, [contenteditable]")` → `label.nextElementSibling.querySelector(...)` → `label.parentElement.nextElementSibling.querySelector(...)`. Covers Decap's string/text widgets (input is sibling of label) and markdown widgets (contenteditable lives in a separate container). Focus is delayed 500 ms to let `scrollIntoView` settle.
+**Expanding what is collapsed**: a collapsed list item (`isItemCollapsed`) or object (`isObjectCollapsed`) is opened by clicking its toggle button, followed by a 300 ms wait for Decap to settle. Otherwise the fields inside it could not be scrolled to or focused.
 
-The listener lives in `admin.tsx` (not `IframePreview.tsx`) because `document.querySelectorAll` must run against the admin document — the Decap editor fields only exist there, not inside the preview iframes.
+**The 4-step focusable search** at the leaf: `label[for] → getElementById` → `label.querySelector(...)` → `label.nextElementSibling.querySelector(...)` → `label.parentElement.nextElementSibling.querySelector(...)`, each looking for an `input`, `textarea` or `[contenteditable]`. It covers Decap's string and text widgets (the input is a sibling of the label) and its Markdown widget (the contenteditable element lives in a separate container). Focus is delayed 500 ms to let `scrollIntoView` settle.
 
 ### Cross-collection field focus (field-document-transition)
 
-When the user clicks a `[data-cms-field]` element that belongs to a **different collection** than the one currently open in Decap (e.g., clicking a flavor name in a `FlavorMenuModule` while editing a `pages` entry), a simple `navigateToField` call would fail — the target fields aren't in the DOM. The transition flow:
+When the user clicks a `[data-cms-field]` element that belongs to a **different entry** than the one currently open in Decap, usually in another collection (e.g., clicking a flavor name in a `FlavorMenuModule` while editing a `page` entry), a simple `navigateToField` call would fail — the target fields aren't in the DOM. The transition flow:
 
-1. The SolidStart iframe sends `cms-field-focus` with `{ fieldPath, collection, slug }`.
+1. The SolidStart iframe sends `cms-field-focus` as above.
 2. `navigateToField.ts` detects that the current `window.location.hash` points to a different collection/entry than the message.
-3. It writes `fieldPath` to `localStorage[cmsField]` and sets `localStorage[fieldDocumentTransition] = true`.
+3. It stores `fieldPath` under `localStorageKeys.cmsField` and `true` under `localStorageKeys.fieldDocumentTransition`.
 4. It navigates Decap's hash to `#/collections/{collection}/entries/{slug}` and reloads the page.
 5. On the next load, the startup block in `navigateToField.ts` reads `fieldDocumentTransition`, finds the pending `cmsField`, and calls `navigateToField` after a 1 s delay (to let Decap fully render the new entry), then clears the flag.
 
 `IframePreview` reads `fieldDocumentTransition` on mount and, when `true`, keeps the current preview URL rather than resetting it to the entry's default `previewPath` — this prevents the preview from jumping back to the new entry's page mid-transition.
 
-`ContentFor` accepts a `source` prop (`{ collection, slug }`) so modules that embed cross-collection content (like `FlavorMenuModule`) can propagate the correct collection context to every `[data-cms-field]` element inside them.
+The collection and slug come from the nearest `CmsSourceContextProvider`. A page sets one around its modules, and whatever embeds content from another collection sets its own, either with the provider or through the `source` prop (`{ collection, slug }`) of `ContentFor`, as `FlavorMenuModule` does. A new source starts a new path.
 
 ## Browser Dialog Patches
 
@@ -227,9 +242,10 @@ The admin reads no environment variables. The preview iframe's `src` is a same-o
 | File / Directory                | Purpose                                                                                      |
 | ------------------------------- | -------------------------------------------------------------------------------------------- |
 | `admin.tsx`                     | Entry point — `CMS.init()` and preview template registration                                 |
+| `admin.css` | Restyles the parts of Decap's editor that its config cannot reach |
 | `IframePreview.tsx`             | Iframe preview component factory and its types                                               |
 | `browser-patches.ts`            | `window` monkey-patches applied before CMS init                                              |
-| `navigateToField.ts`            | DOM walker that focuses Decap editor fields; handles cross-collection transitions on startup |
+| `navigateToField.ts` | Listens for clicks reported by the preview and focuses the matching Decap editor field; finishes cross-collection transitions on startup |
 | `localStorageKeys.ts`           | Typed constant map for all `localStorage` keys used by the admin                             |
 | `components/BrowserNavBar.tsx`  | Preview toolbar: back/forward/home/reload, URL input, viewport scale toggle                  |
 | `components/PreviewFrame.tsx`   | Iframe + canvas rulers; exposes `PreviewFrameHandle` for imperative control                  |
